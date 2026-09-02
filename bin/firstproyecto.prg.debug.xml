@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="/Users/hecariv/dev/projects/first-proyecto/manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoApp.mc" id="1" lineNum="5" parent="globals/first_proyectoApp" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoApp.mc" id="2" lineNum="26" parent="globals" pc="268435472" symbol="getApp"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoApp.mc" id="2" lineNum="27" parent="globals" pc="268435482" symbol="getApp"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/bin/gen/006-B4565-00/source/Rez.mcgen" id="3" lineNum="7" parent="globals/Rez" pc="268435493" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="4" lineNum="11" parent="globals/first_proyectoView" pc="268435513" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoApp.mc" id="5" lineNum="12" parent="globals/first_proyectoApp" pc="268435525" symbol="onStart"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoApp.mc" id="6" lineNum="20" parent="globals/first_proyectoApp" pc="268435528" symbol="getInitialView"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoApp.mc" id="6" lineNum="21" parent="globals/first_proyectoApp" pc="268435530" symbol="getInitialView"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoApp.mc" id="7" lineNum="7" parent="globals/first_proyectoApp" pc="268435556" symbol="initialize"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoApp.mc" id="7" lineNum="8" parent="globals/first_proyectoApp" pc="268435558" symbol="initialize"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoApp.mc" id="8" lineNum="16" parent="globals/first_proyectoApp" pc="268435571" symbol="onStop"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="10" lineNum="112" parent="globals/first_proyectoView" pc="268435574" symbol="drawLightningIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="10" lineNum="113" parent="globals/first_proyectoView" pc="268435577" symbol="drawLightningIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="10" lineNum="114" parent="globals/first_proyectoView" pc="268435593" symbol="drawLightningIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="10" lineNum="122" parent="globals/first_proyectoView" pc="268435851" symbol="drawLightningIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="12" lineNum="17" parent="globals/first_proyectoView" pc="268435864" symbol="onLayout"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="231" parent="globals/first_proyectoView" pc="268435867" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="232" parent="globals/first_proyectoView" pc="268435870" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="233" parent="globals/first_proyectoView" pc="268435882" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="234" parent="globals/first_proyectoView" pc="268435890" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="236" parent="globals/first_proyectoView" pc="268435897" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="237" parent="globals/first_proyectoView" pc="268435910" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="240" parent="globals/first_proyectoView" pc="268435940" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="241" parent="globals/first_proyectoView" pc="268435952" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="242" parent="globals/first_proyectoView" pc="268435973" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="243" parent="globals/first_proyectoView" pc="268435977" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="245" parent="globals/first_proyectoView" pc="268435990" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="13" lineNum="246" parent="globals/first_proyectoView" pc="268436006" symbol="drawNotifAndHour"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="87" parent="globals/first_proyectoView" pc="268436033" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="88" parent="globals/first_proyectoView" pc="268436036" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="89" parent="globals/first_proyectoView" pc="268436052" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="90" parent="globals/first_proyectoView" pc="268436064" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="92" parent="globals/first_proyectoView" pc="268436094" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="93" parent="globals/first_proyectoView" pc="268436130" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="94" parent="globals/first_proyectoView" pc="268436166" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="97" parent="globals/first_proyectoView" pc="268436178" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="98" parent="globals/first_proyectoView" pc="268436185" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="99" parent="globals/first_proyectoView" pc="268436195" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="100" parent="globals/first_proyectoView" pc="268436205" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="101" parent="globals/first_proyectoView" pc="268436222" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="102" parent="globals/first_proyectoView" pc="268436238" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="14" lineNum="103" parent="globals/first_proyectoView" pc="268436255" symbol="drawEnvelopeIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="15" lineNum="223" parent="globals/first_proyectoView" pc="268436280" symbol="getTemperatureString"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="15" lineNum="224" parent="globals/first_proyectoView" pc="268436283" symbol="getTemperatureString"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="15" lineNum="225" parent="globals/first_proyectoView" pc="268436295" symbol="getTemperatureString"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="15" lineNum="226" parent="globals/first_proyectoView" pc="268436312" symbol="getTemperatureString"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="15" lineNum="228" parent="globals/first_proyectoView" pc="268436342" symbol="getTemperatureString"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="150" parent="globals/first_proyectoView" pc="268436348" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="151" parent="globals/first_proyectoView" pc="268436351" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="152" parent="globals/first_proyectoView" pc="268436355" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="153" parent="globals/first_proyectoView" pc="268436364" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="155" parent="globals/first_proyectoView" pc="268436374" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="156" parent="globals/first_proyectoView" pc="268436378" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="158" parent="globals/first_proyectoView" pc="268436382" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="159" parent="globals/first_proyectoView" pc="268436393" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="160" parent="globals/first_proyectoView" pc="268436409" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="161" parent="globals/first_proyectoView" pc="268436425" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="163" parent="globals/first_proyectoView" pc="268436441" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="164" parent="globals/first_proyectoView" pc="268436451" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="165" parent="globals/first_proyectoView" pc="268436461" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="166" parent="globals/first_proyectoView" pc="268436471" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="168" parent="globals/first_proyectoView" pc="268436481" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="169" parent="globals/first_proyectoView" pc="268436485" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="172" parent="globals/first_proyectoView" pc="268436489" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="175" parent="globals/first_proyectoView" pc="268436525" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="16" lineNum="178" parent="globals/first_proyectoView" pc="268436561" symbol="drawTickMarks"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="287" parent="globals/first_proyectoView" pc="268436603" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="288" parent="globals/first_proyectoView" pc="268436606" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="289" parent="globals/first_proyectoView" pc="268436618" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="290" parent="globals/first_proyectoView" pc="268436626" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="291" parent="globals/first_proyectoView" pc="268436634" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="293" parent="globals/first_proyectoView" pc="268436661" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="294" parent="globals/first_proyectoView" pc="268436668" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="295" parent="globals/first_proyectoView" pc="268436684" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="296" parent="globals/first_proyectoView" pc="268436703" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="297" parent="globals/first_proyectoView" pc="268436706" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="298" parent="globals/first_proyectoView" pc="268436713" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="300" parent="globals/first_proyectoView" pc="268436720" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="303" parent="globals/first_proyectoView" pc="268436736" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="311" parent="globals/first_proyectoView" pc="268436767" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="312" parent="globals/first_proyectoView" pc="268436787" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="320" parent="globals/first_proyectoView" pc="268436815" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="17" lineNum="321" parent="globals/first_proyectoView" pc="268436838" symbol="drawMetrics"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="66" parent="globals/first_proyectoView" pc="268436870" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="67" parent="globals/first_proyectoView" pc="268436873" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="68" parent="globals/first_proyectoView" pc="268436884" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="69" parent="globals/first_proyectoView" pc="268436895" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="71" parent="globals/first_proyectoView" pc="268436903" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="72" parent="globals/first_proyectoView" pc="268436914" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="73" parent="globals/first_proyectoView" pc="268436925" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="75" parent="globals/first_proyectoView" pc="268436933" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="76" parent="globals/first_proyectoView" pc="268436952" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="77" parent="globals/first_proyectoView" pc="268436971" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="18" lineNum="79" parent="globals/first_proyectoView" pc="268436990" symbol="interpolateColor"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="19" lineNum="182" parent="globals/first_proyectoView" pc="268437005" symbol="drawTickRect"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="19" lineNum="183" parent="globals/first_proyectoView" pc="268437008" symbol="drawTickRect"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="19" lineNum="185" parent="globals/first_proyectoView" pc="268437022" symbol="drawTickRect"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="19" lineNum="191" parent="globals/first_proyectoView" pc="268437312" symbol="drawTickRect"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="20" lineNum="137" parent="globals/first_proyectoView" pc="268437325" symbol="drawStopwatchIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="20" lineNum="138" parent="globals/first_proyectoView" pc="268437327" symbol="drawStopwatchIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="20" lineNum="139" parent="globals/first_proyectoView" pc="268437343" symbol="drawStopwatchIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="20" lineNum="140" parent="globals/first_proyectoView" pc="268437355" symbol="drawStopwatchIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="20" lineNum="142" parent="globals/first_proyectoView" pc="268437374" symbol="drawStopwatchIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="20" lineNum="144" parent="globals/first_proyectoView" pc="268437404" symbol="drawStopwatchIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="20" lineNum="145" parent="globals/first_proyectoView" pc="268437431" symbol="drawStopwatchIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="254" parent="globals/first_proyectoView" pc="268437444" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="255" parent="globals/first_proyectoView" pc="268437447" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="257" parent="globals/first_proyectoView" pc="268437454" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="258" parent="globals/first_proyectoView" pc="268437466" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="259" parent="globals/first_proyectoView" pc="268437487" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="260" parent="globals/first_proyectoView" pc="268437491" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="262" parent="globals/first_proyectoView" pc="268437504" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="263" parent="globals/first_proyectoView" pc="268437520" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="270" parent="globals/first_proyectoView" pc="268437546" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="271" parent="globals/first_proyectoView" pc="268437558" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="272" parent="globals/first_proyectoView" pc="268437566" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="273" parent="globals/first_proyectoView" pc="268437588" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="274" parent="globals/first_proyectoView" pc="268437610" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="276" parent="globals/first_proyectoView" pc="268437617" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="278" parent="globals/first_proyectoView" pc="268437634" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="22" lineNum="279" parent="globals/first_proyectoView" pc="268437650" symbol="drawMinuteAndBattery"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="23" lineNum="13" parent="globals/first_proyectoView" pc="268437673" symbol="initialize"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="23" lineNum="14" parent="globals/first_proyectoView" pc="268437675" symbol="initialize"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="50" parent="globals/first_proyectoView" pc="268437688" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="51" parent="globals/first_proyectoView" pc="268437691" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="52" parent="globals/first_proyectoView" pc="268437728" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="54" parent="globals/first_proyectoView" pc="268437732" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="55" parent="globals/first_proyectoView" pc="268437739" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="57" parent="globals/first_proyectoView" pc="268437746" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="58" parent="globals/first_proyectoView" pc="268437757" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="59" parent="globals/first_proyectoView" pc="268437772" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="61" parent="globals/first_proyectoView" pc="268437785" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="25" lineNum="62" parent="globals/first_proyectoView" pc="268437811" symbol="drawGradientBackground"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="23" parent="globals/first_proyectoView" pc="268437838" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="24" parent="globals/first_proyectoView" pc="268437841" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="25" parent="globals/first_proyectoView" pc="268437850" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="26" parent="globals/first_proyectoView" pc="268437859" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="27" parent="globals/first_proyectoView" pc="268437866" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="29" parent="globals/first_proyectoView" pc="268437873" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="31" parent="globals/first_proyectoView" pc="268437892" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="32" parent="globals/first_proyectoView" pc="268437908" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="34" parent="globals/first_proyectoView" pc="268437912" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="35" parent="globals/first_proyectoView" pc="268437928" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="37" parent="globals/first_proyectoView" pc="268437940" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="38" parent="globals/first_proyectoView" pc="268437961" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="40" parent="globals/first_proyectoView" pc="268437985" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="41" parent="globals/first_proyectoView" pc="268438006" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="43" parent="globals/first_proyectoView" pc="268438030" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="44" parent="globals/first_proyectoView" pc="268438047" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="45" parent="globals/first_proyectoView" pc="268438062" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="46" parent="globals/first_proyectoView" pc="268438077" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="26" lineNum="47" parent="globals/first_proyectoView" pc="268438094" symbol="onUpdate"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="27" lineNum="126" parent="globals/first_proyectoView" pc="268438112" symbol="drawMountainIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="27" lineNum="127" parent="globals/first_proyectoView" pc="268438115" symbol="drawMountainIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="27" lineNum="128" parent="globals/first_proyectoView" pc="268438131" symbol="drawMountainIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="27" lineNum="133" parent="globals/first_proyectoView" pc="268438218" symbol="drawMountainIcon"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="28" lineNum="198" parent="globals/first_proyectoView" pc="268438231" symbol="drawDateAndInfo"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="28" lineNum="199" parent="globals/first_proyectoView" pc="268438234" symbol="drawDateAndInfo"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="28" lineNum="200" parent="globals/first_proyectoView" pc="268438246" symbol="drawDateAndInfo"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="28" lineNum="201" parent="globals/first_proyectoView" pc="268438264" symbol="drawDateAndInfo"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="28" lineNum="202" parent="globals/first_proyectoView" pc="268438314" symbol="drawDateAndInfo"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="28" lineNum="204" parent="globals/first_proyectoView" pc="268438321" symbol="drawDateAndInfo"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="28" lineNum="206" parent="globals/first_proyectoView" pc="268438337" symbol="drawDateAndInfo"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/source/first-proyectoView.mc" id="28" lineNum="213" parent="globals/first_proyectoView" pc="268438364" symbol="drawDateAndInfo"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/bin/gen/006-B4565-00/source/Rez.mcgen" id="29" lineNum="13" parent="globals/Rez/Layouts" pc="268438387" symbol="WatchFace"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/bin/gen/006-B4565-00/source/Rez.mcgen" id="29" lineNum="14" parent="globals/Rez/Layouts" pc="268438398" symbol="WatchFace"/>
+        <entry filename="/Users/hecariv/dev/projects/first-proyecto/bin/gen/006-B4565-00/source/Rez.mcgen" id="29" lineNum="16" parent="globals/Rez/Layouts" pc="268438514" symbol="WatchFace"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry id="13" method="true" symbol="drawMetrics"/>
+        <entry id="6" object="true" symbol="first_proyectoApp"/>
+        <entry id="15" method="true" symbol="drawMountainIcon"/>
+        <entry id="8388924" module="true" symbol="Gregorian"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry field="true" id="23" symbol="AppName"/>
+        <entry id="8388633" module="true" symbol="ActivityMonitor"/>
+        <entry id="5" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry id="17" method="true" symbol="drawStopwatchIcon"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry id="8389375" method="true" object="true" symbol="WatchFace"/>
+        <entry field="true" id="8389065" symbol="locY"/>
+        <entry field="true" id="8389064" symbol="locX"/>
+        <entry id="8391489" module="true" symbol="Weather"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="8389348" symbol="font"/>
+        <entry id="8389275" method="true" symbol="getApp"/>
+        <entry id="4" module="true" symbol="globals/Rez/Layouts"/>
+        <entry id="8389122" method="true" symbol="onLayout"/>
+        <entry id="8389376" method="true" symbol="onEnterSleep"/>
+        <entry field="true" id="8389063" symbol="identifier"/>
+        <entry id="8389349" symbol="justification"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry id="20" method="true" symbol="getTemperatureString"/>
+        <entry id="9" method="true" symbol="drawDateAndInfo"/>
+        <entry id="16" method="true" symbol="drawNotifAndHour"/>
+        <entry id="8389377" method="true" symbol="onExitSleep"/>
+        <entry id="8388644" module="true" symbol="System"/>
+        <entry id="8388645" module="true" symbol="Time"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry id="7" object="true" symbol="first_proyectoView"/>
+        <entry id="14" method="true" symbol="drawMinuteAndBattery"/>
+        <entry id="11" method="true" symbol="drawGradientBackground"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="22" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389123" method="true" symbol="onShow"/>
+        <entry id="10" method="true" symbol="drawEnvelopeIcon"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="8389279" method="true" symbol="onStart"/>
+        <entry id="8388641" module="true" symbol="Math"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry id="8389281" method="true" symbol="onStop"/>
+        <entry field="true" id="8389347" symbol="color"/>
+        <entry id="12" method="true" symbol="drawLightningIcon"/>
+        <entry id="8" module="true" symbol="Layouts"/>
+        <entry id="21" method="true" symbol="interpolateColor"/>
+        <entry id="18" method="true" symbol="drawTickMarks"/>
+        <entry id="8389125" method="true" symbol="onHide"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+        <entry id="19" method="true" symbol="drawTickRect"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268435863" name="dc" stackId="1" startPc="268435574"/>
+        <entry arg="true" endPc="268435863" name="cx" stackId="2" startPc="268435574"/>
+        <entry arg="true" endPc="268435863" name="cy" stackId="3" startPc="268435574"/>
+        <entry arg="true" endPc="268435863" name="s" stackId="4" startPc="268435574"/>
+        <entry endPc="268435862" name="pts" stackId="5" startPc="268435577"/>
+        <entry arg="true" endPc="268436032" name="dc" stackId="1" startPc="268435867"/>
+        <entry arg="true" endPc="268436032" name="cx" stackId="2" startPc="268435867"/>
+        <entry arg="true" endPc="268436032" name="cy" stackId="3" startPc="268435867"/>
+        <entry endPc="268436031" name="settings" stackId="4" startPc="268435870"/>
+        <entry endPc="268436031" name="notifCount" stackId="5" startPc="268435870"/>
+        <entry endPc="268436031" name="edgeX" stackId="6" startPc="268435870"/>
+        <entry endPc="268436031" name="clockTime" stackId="7" startPc="268435870"/>
+        <entry endPc="268436031" name="hours" stackId="8" startPc="268435870"/>
+        <entry endPc="268436031" name="hourFont" stackId="9" startPc="268435870"/>
+        <entry endPc="268436031" name="lh" stackId="10" startPc="268435870"/>
+        <entry arg="true" endPc="268436279" name="dc" stackId="1" startPc="268436033"/>
+        <entry arg="true" endPc="268436279" name="x" stackId="2" startPc="268436033"/>
+        <entry arg="true" endPc="268436279" name="y" stackId="3" startPc="268436033"/>
+        <entry arg="true" endPc="268436279" name="w" stackId="4" startPc="268436033"/>
+        <entry arg="true" endPc="268436279" name="h" stackId="5" startPc="268436033"/>
+        <entry arg="true" endPc="268436279" name="count" stackId="6" startPc="268436033"/>
+        <entry endPc="268436278" name="badgeR" stackId="7" startPc="268436036"/>
+        <entry endPc="268436278" name="badgeX" stackId="8" startPc="268436036"/>
+        <entry endPc="268436278" name="badgeY" stackId="9" startPc="268436036"/>
+        <entry endPc="268436347" name="conditions" stackId="1" startPc="268436283"/>
+        <entry arg="true" endPc="268436602" name="dc" stackId="1" startPc="268436348"/>
+        <entry arg="true" endPc="268436602" name="cx" stackId="2" startPc="268436348"/>
+        <entry arg="true" endPc="268436602" name="cy" stackId="3" startPc="268436348"/>
+        <entry arg="true" endPc="268436602" name="width" stackId="4" startPc="268436348"/>
+        <entry endPc="268436601" name="numTicks" stackId="5" startPc="268436351"/>
+        <entry endPc="268436601" name="outerR" stackId="6" startPc="268436351"/>
+        <entry endPc="268436601" name="innerR" stackId="7" startPc="268436351"/>
+        <entry endPc="268436601" name="shadowDx" stackId="8" startPc="268436351"/>
+        <entry endPc="268436601" name="shadowDy" stackId="9" startPc="268436351"/>
+        <entry endPc="268436601" name="i" stackId="10" startPc="268436393"/>
+        <entry endPc="268436591" name="angle" stackId="11" startPc="268436393"/>
+        <entry endPc="268436591" name="sinA" stackId="12" startPc="268436393"/>
+        <entry endPc="268436591" name="cosA" stackId="13" startPc="268436393"/>
+        <entry endPc="268436591" name="x1" stackId="14" startPc="268436393"/>
+        <entry endPc="268436591" name="y1" stackId="15" startPc="268436393"/>
+        <entry endPc="268436591" name="x2" stackId="16" startPc="268436393"/>
+        <entry endPc="268436591" name="y2" stackId="17" startPc="268436393"/>
+        <entry endPc="268436591" name="perpX" stackId="18" startPc="268436393"/>
+        <entry endPc="268436591" name="perpY" stackId="19" startPc="268436393"/>
+        <entry arg="true" endPc="268436869" name="dc" stackId="1" startPc="268436603"/>
+        <entry arg="true" endPc="268436869" name="cx" stackId="2" startPc="268436603"/>
+        <entry arg="true" endPc="268436869" name="cy" stackId="3" startPc="268436603"/>
+        <entry arg="true" endPc="268436869" name="height" stackId="4" startPc="268436603"/>
+        <entry endPc="268436868" name="info" stackId="5" startPc="268436606"/>
+        <entry endPc="268436868" name="steps" stackId="6" startPc="268436606"/>
+        <entry endPc="268436868" name="floors" stackId="7" startPc="268436606"/>
+        <entry endPc="268436868" name="activeMinutes" stackId="8" startPc="268436606"/>
+        <entry endPc="268436868" name="quadHeight" stackId="9" startPc="268436606"/>
+        <entry endPc="268436868" name="rowSpacing" stackId="10" startPc="268436606"/>
+        <entry endPc="268436868" name="startY" stackId="11" startPc="268436606"/>
+        <entry endPc="268436868" name="font" stackId="12" startPc="268436606"/>
+        <entry endPc="268436868" name="edgeX" stackId="13" startPc="268436606"/>
+        <entry endPc="268436868" name="iconX" stackId="14" startPc="268436606"/>
+        <entry arg="true" endPc="268437004" name="c1" stackId="1" startPc="268436870"/>
+        <entry arg="true" endPc="268437004" name="c2" stackId="2" startPc="268436870"/>
+        <entry arg="true" endPc="268437004" name="t" stackId="3" startPc="268436870"/>
+        <entry endPc="268437004" name="r1" stackId="4" startPc="268436873"/>
+        <entry endPc="268437004" name="g1" stackId="5" startPc="268436873"/>
+        <entry endPc="268437004" name="b1" stackId="6" startPc="268436873"/>
+        <entry endPc="268437004" name="r2" stackId="7" startPc="268436873"/>
+        <entry endPc="268437004" name="g2" stackId="8" startPc="268436873"/>
+        <entry endPc="268437004" name="b2" stackId="9" startPc="268436873"/>
+        <entry endPc="268437004" name="r" stackId="10" startPc="268436873"/>
+        <entry endPc="268437004" name="g" stackId="11" startPc="268436873"/>
+        <entry endPc="268437004" name="b" stackId="12" startPc="268436873"/>
+        <entry arg="true" endPc="268437324" name="dc" stackId="1" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="x1" stackId="2" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="y1" stackId="3" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="x2" stackId="4" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="y2" stackId="5" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="perpX" stackId="6" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="perpY" stackId="7" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="hw" stackId="8" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="color" stackId="9" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="dx" stackId="10" startPc="268437005"/>
+        <entry arg="true" endPc="268437324" name="dy" stackId="11" startPc="268437005"/>
+        <entry endPc="268437323" name="pts" stackId="12" startPc="268437008"/>
+        <entry arg="true" endPc="268437443" name="dc" stackId="1" startPc="268437325"/>
+        <entry arg="true" endPc="268437443" name="cx" stackId="2" startPc="268437325"/>
+        <entry arg="true" endPc="268437443" name="cy" stackId="3" startPc="268437325"/>
+        <entry arg="true" endPc="268437443" name="s" stackId="4" startPc="268437325"/>
+        <entry arg="true" endPc="268437672" name="dc" stackId="1" startPc="268437444"/>
+        <entry arg="true" endPc="268437672" name="cx" stackId="2" startPc="268437444"/>
+        <entry arg="true" endPc="268437672" name="cy" stackId="3" startPc="268437444"/>
+        <entry arg="true" endPc="268437672" name="height" stackId="4" startPc="268437444"/>
+        <entry endPc="268437671" name="edgeX" stackId="5" startPc="268437447"/>
+        <entry endPc="268437671" name="clockTime" stackId="6" startPc="268437447"/>
+        <entry endPc="268437671" name="minutes" stackId="7" startPc="268437447"/>
+        <entry endPc="268437671" name="minFont" stackId="8" startPc="268437447"/>
+        <entry endPc="268437671" name="lh" stackId="9" startPc="268437447"/>
+        <entry endPc="268437671" name="stats" stackId="10" startPc="268437447"/>
+        <entry endPc="268437671" name="battery" stackId="11" startPc="268437447"/>
+        <entry endPc="268437671" name="label" stackId="12" startPc="268437447"/>
+        <entry endPc="268437671" name="rowY" stackId="13" startPc="268437447"/>
+        <entry endPc="268437671" name="iconX" stackId="14" startPc="268437447"/>
+        <entry arg="true" endPc="268437837" name="dc" stackId="1" startPc="268437688"/>
+        <entry arg="true" endPc="268437837" name="cx" stackId="2" startPc="268437688"/>
+        <entry arg="true" endPc="268437837" name="cy" stackId="3" startPc="268437688"/>
+        <entry arg="true" endPc="268437837" name="width" stackId="4" startPc="268437688"/>
+        <entry arg="true" endPc="268437837" name="height" stackId="5" startPc="268437688"/>
+        <entry endPc="268437836" name="maxR" stackId="6" startPc="268437691"/>
+        <entry endPc="268437836" name="steps" stackId="7" startPc="268437691"/>
+        <entry endPc="268437836" name="edgeColor" stackId="8" startPc="268437691"/>
+        <entry endPc="268437836" name="centerColor" stackId="9" startPc="268437691"/>
+        <entry endPc="268437836" name="i" stackId="10" startPc="268437757"/>
+        <entry endPc="268437826" name="t" stackId="11" startPc="268437757"/>
+        <entry endPc="268437826" name="r" stackId="12" startPc="268437757"/>
+        <entry arg="true" endPc="268438111" name="dc" stackId="1" startPc="268437838"/>
+        <entry endPc="268438110" name="width" stackId="2" startPc="268437841"/>
+        <entry endPc="268438110" name="height" stackId="3" startPc="268437841"/>
+        <entry endPc="268438110" name="cx" stackId="4" startPc="268437841"/>
+        <entry endPc="268438110" name="cy" stackId="5" startPc="268437841"/>
+        <entry endPc="268438110" name="crossMargin" stackId="6" startPc="268437841"/>
+        <entry endPc="268438110" name="centerGap" stackId="7" startPc="268437841"/>
+        <entry arg="true" endPc="268438230" name="dc" stackId="1" startPc="268438112"/>
+        <entry arg="true" endPc="268438230" name="cx" stackId="2" startPc="268438112"/>
+        <entry arg="true" endPc="268438230" name="cy" stackId="3" startPc="268438112"/>
+        <entry arg="true" endPc="268438230" name="s" stackId="4" startPc="268438112"/>
+        <entry endPc="268438229" name="pts" stackId="5" startPc="268438115"/>
+        <entry arg="true" endPc="268438386" name="dc" stackId="1" startPc="268438231"/>
+        <entry arg="true" endPc="268438386" name="cx" stackId="2" startPc="268438231"/>
+        <entry arg="true" endPc="268438386" name="cy" stackId="3" startPc="268438231"/>
+        <entry endPc="268438385" name="now" stackId="4" startPc="268438234"/>
+        <entry endPc="268438385" name="info" stackId="5" startPc="268438234"/>
+        <entry endPc="268438385" name="dateLine" stackId="6" startPc="268438234"/>
+        <entry endPc="268438385" name="edgeX" stackId="7" startPc="268438234"/>
+        <entry arg="true" endPc="268438523" name="dc" stackId="1" startPc="268438387"/>
+        <entry endPc="268438523" name="rez_cmp_local_text_TimeLabel" stackId="2" startPc="268438398"/>
+    </localVars>
+    <deviceInfo deviceVersion="a331630064dc3043c2508661e93a67218e43d8d4" partNumber="006-B4565-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="58" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/first_proyectoApp" offset="125" parentId="globals" symbolId="first_proyectoApp" type="class"/>
+        <dataEntry label="globals/Rez" offset="196" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/first_proyectoView" offset="249" parentId="globals" symbolId="first_proyectoView" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="464" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Layouts" offset="499" parentId="Rez" symbolId="Layouts" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="534" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" endPc="268435471" name="&lt;init&gt;" parent="first_proyectoApp" startPc="268435460">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435492" name="getApp" startPc="268435472">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435512" name="&lt;init&gt;" parent="Rez" startPc="268435493">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435524" name="&lt;init&gt;" parent="first_proyectoView" startPc="268435513">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435527" name="onStart" parent="first_proyectoApp" startPc="268435525">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435555" name="getInitialView" parent="first_proyectoApp" startPc="268435528">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435570" name="initialize" parent="first_proyectoApp" startPc="268435556">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435573" name="onStop" parent="first_proyectoApp" startPc="268435571">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Layouts">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="onExitSleep" parent="first_proyectoView">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435863" name="drawLightningIcon" parent="first_proyectoView" startPc="268435574">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="cy"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="onShow" parent="first_proyectoView">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435866" name="onLayout" parent="first_proyectoView" startPc="268435864">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436032" name="drawNotifAndHour" parent="first_proyectoView" startPc="268435867">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="cy"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436279" name="drawEnvelopeIcon" parent="first_proyectoView" startPc="268436033">
+            <param id="dc"/>
+            <param id="x"/>
+            <param id="y"/>
+            <param id="w"/>
+            <param id="h"/>
+            <param id="count"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436347" name="getTemperatureString" parent="first_proyectoView" startPc="268436280">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436602" name="drawTickMarks" parent="first_proyectoView" startPc="268436348">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="cy"/>
+            <param id="width"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436869" name="drawMetrics" parent="first_proyectoView" startPc="268436603">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="cy"/>
+            <param id="height"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437004" name="interpolateColor" parent="first_proyectoView" startPc="268436870">
+            <param id="c1"/>
+            <param id="c2"/>
+            <param id="t"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437324" name="drawTickRect" parent="first_proyectoView" startPc="268437005">
+            <param id="dc"/>
+            <param id="x1"/>
+            <param id="y1"/>
+            <param id="x2"/>
+            <param id="y2"/>
+            <param id="perpX"/>
+            <param id="perpY"/>
+            <param id="hw"/>
+            <param id="color"/>
+            <param id="dx"/>
+            <param id="dy"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437443" name="drawStopwatchIcon" parent="first_proyectoView" startPc="268437325">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="cy"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="onEnterSleep" parent="first_proyectoView">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437672" name="drawMinuteAndBattery" parent="first_proyectoView" startPc="268437444">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="cy"/>
+            <param id="height"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437687" name="initialize" parent="first_proyectoView" startPc="268437673">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="onHide" parent="first_proyectoView">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437837" name="drawGradientBackground" parent="first_proyectoView" startPc="268437688">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="cy"/>
+            <param id="width"/>
+            <param id="height"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438111" name="onUpdate" parent="first_proyectoView" startPc="268437838">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438230" name="drawMountainIcon" parent="first_proyectoView" startPc="268438112">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="cy"/>
+            <param id="s"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438386" name="drawDateAndInfo" parent="first_proyectoView" startPc="268438231">
+            <param id="dc"/>
+            <param id="cx"/>
+            <param id="cy"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438523" name="WatchFace" parent="Layouts" startPc="268438387">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

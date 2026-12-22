@@ -12,8 +12,9 @@ files (`compiler.json`, `simulator.json`, `fr970.api.debug.xml`). See
 
 A polished **hybrid watch face** for Forerunner 970: analog hands and a digital
 readout together, with user-selectable data fields and color themes. Functional
-inspiration: Pure Harmony TiM (rich, configurable data on a hybrid dial).
-The name, icon, layout and visual identity are original (D9, D11).
+reference: Pure Harmony TiM (rich, configurable data on a hybrid dial). Its
+visual design is reproduced under the owner-reported authorization of the
+original developer (D11); the name and icon remain the app's own (D9).
 
 ## 2. Target hardware
 
@@ -91,7 +92,8 @@ Manifest permission ids below are the exact ids from the SDK's
   from the Connect IQ Store or as a store **beta app**, not for a sideloaded
   `.prg` (D10, `ARCHITECTURE.md` §3).
 - F-C2 MUST support **≥ 6 color themes** (each: background, primary, secondary,
-  accent, hand color, dim/AOD color). Original palettes only.
+  accent, hand color, dim/AOD color). Palettes follow the reference presets
+  (D11).
 - F-C3 SHOULD support an accent color override.
 - F-C4 MUST apply setting changes live (`onSettingsChanged()` for mobile
   settings, the menu's own callbacks for on-device settings) without restart.
@@ -126,7 +128,9 @@ Manifest permission ids below are the exact ids from the SDK's
 - F-A7 MUST keep the face visible in AOD (users may disable the wake gesture).
 
 ### 4.5 Visual design
-- F-V1 MUST be original; Pure Harmony TiM is a functional reference only.
+- F-V1 MUST reproduce the authorized reference design (D11): each preset is
+  compared with its official preview at 454 px before approval; no artwork is
+  extracted or traced from the previews.
 - F-V2 MUST remain legible in direct sun on AMOLED (contrast ≥ 4.5:1 for text).
 - F-V3 MUST keep data inside the round safe area (nothing within ~6% of the
   bezel except ticks).
@@ -146,7 +150,7 @@ Manifest permission ids below are the exact ids from the SDK's
 | N-M2 | Graphics pool use | no pool allocation failures in the simulator; record peak (P) |
 | N-P1 | Active `onUpdate` time | ≤ 150 ms in the simulator profiler (P); no published limit |
 | N-P2 | AOD `onUpdate` time | ≤ 40 ms (P) |
-| N-P3 | Seconds-hand update (when enabled) | redraw limited by `setClip`; ≤ 30 ms (P) |
+| N-P3 | Seconds-hand update (when enabled) | revised in M2: AMOLED has no `onPartialUpdate`, so the seconds hand is drawn in the regular high-power `onUpdate` and falls under N-P1 (measured 81-96 ms) |
 | N-B1 | No continuous timers/loops; draw only in `onUpdate` | enforced |
 | N-B2 | AOD battery cost | ≤ stock-face drain + 10% over 24 h on device (P) |
 | N-A1 | AOD lit pixels and luminance | each < 10% at peak (documented limit, not provisional) |
@@ -155,7 +159,12 @@ Manifest permission ids below are the exact ids from the SDK's
 | N-Q1 | Builds with zero compiler warnings (`-w`) | required |
 
 Provisional targets are re-evaluated once, at the end of M2, from measured
-numbers; the result is recorded in `ROADMAP.md`.
+numbers; the result is recorded in `ROADMAP.md`. End of M2 (2026-12-22,
+simulator, first reference variant): N-M1 met (37.3 KB peak), N-P1 met
+(median 121 ms, p95 168 ms; a few frames reach ~200 ms), N-P2 met at the 95th
+percentile (median 12 ms, p95 14 ms; 2 of 1,446 frames over 40 ms), N-P3
+revised (above), N-A1 met (1.48% peak luminance over 24 h, 3.41% lit). The
+targets stay as written; N-B2 and on-device timing are measured in PR 3.
 
 ## 6. Technical limitations (summary; detail in ARCHITECTURE.md §3)
 

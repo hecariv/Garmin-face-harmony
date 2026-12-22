@@ -1,0 +1,5 @@
+bin/
+*.iq
+developer_key*
+*.der
+.DS_Store

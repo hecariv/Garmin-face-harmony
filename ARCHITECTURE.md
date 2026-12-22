@@ -35,8 +35,10 @@ properties, no permissions, no languages, no buffers.
 | 11 | `drawTickMarks`/`drawTickRect` are indented at class level inconsistently | Cosmetic | M1 |
 | 12 | Gradient is gray `0xA0A0A0 -> 0xEDEDED`: a bright, mostly lit AMOLED field | Poor battery on AMOLED; incompatible with AOD rules | M1 |
 
-None of this is changed yet. The existing code stays as the baseline until a
-milestone replaces a piece.
+Status after PR 1 (M0-M2): findings 1, 2, 5, 7, 8, 10, 11 and 12 are fixed;
+9 is fixed with palette constants (themes in M4); 3 and 4 are fixed for the
+existing metrics by the null-safe `Metrics` readers (full registry in M3);
+6 is fixed for "PASOS" (replaced by an icon); languages remain M7.
 
 ## 2. Target architecture
 
@@ -67,7 +69,7 @@ FaceDelegate
 | `Config` | Loads `Application.Properties` into typed fields (theme, 6 slot ids, toggles). **The only place values are validated and clamped**, whatever wrote them (mobile settings, on-device menu, defaults) | Never read properties inside `onUpdate` |
 | `Theme` | Palettes as constant arrays; active + AOD-dim variant per theme | Data, not code |
 | `Geometry` | Coordinates derived from `dc` size: ring radii, slot anchors, hand shapes, safe area | Built in `onLayout`; replaces magic offsets |
-| `Fields` | Registry `fieldId -> {label res, icon, source, formatter, goal}` plus null-safe readers. `source` is direct API or Complication (D6). Holds the Complication subscription list and the last value per id | Returns text `--` / state `UNAVAILABLE`, never throws. Adding a field is one entry |
+| `Fields` | Registry `fieldId -> {label res, icon, source, formatter, goal}` plus null-safe readers. `source` is direct API or Complication (D6). Holds the Complication subscription list and the last value per id | Returns text `--` / state `UNAVAILABLE`, never throws. Adding a field is one entry. PR 1 ships its seed, `Metrics.mc` (six null-safe readers); M3 grows it into `Fields` |
 | `Renderer` | `drawActive`, `drawAod`: background, dial, hands, slots, digital time, icons | Pure drawing, no data access. Existing draw functions migrate here |
 | `SettingsMenu` (M6) | `Menu2` views for `getSettingsView()`; writes `Properties.setValue`, then calls `Config.load()` | Holds no validation of its own |
 | `FaceDelegate` (M6) | `WatchFaceDelegate.onPress` hold-to-launch | Optional feature (F-C6) |
@@ -77,15 +79,22 @@ FaceDelegate
 - **Default: precomputed vector geometry.** Tick polygons, hand outlines and
   sin/cos lookup tables are built once in `onLayout`; `onUpdate` only rotates
   and draws. No `Math.sin/cos` for static geometry in `onUpdate`.
-- **Optional, only if M2 profiling shows the static layer dominates
-  `onUpdate`:** render the static dial once into a pool-backed buffer
-  (`Graphics.createBufferedBitmap`) and blit it. Because the pool can evict the
-  buffer, the code must check the reference and re-render on loss. Each theme
-  change invalidates the buffer.
+- **Static dial layer (in use since the first reference variant, D11):** the
+  shaded face (40-step offset-circle shadow ramp), rim, crosshair, hour bars and
+  their drop shadows are rendered once into a pool-backed buffer
+  (`Graphics.createBufferedBitmap`, 454x454 at 16 bpp, about 412 KB) and
+  blitted each frame; drawing them directly cost about 0.8 s per frame in the
+  simulator. Because the pool can evict the buffer, `layer()` checks the
+  reference and re-renders on loss; if the pool cannot hold it, the dial is
+  drawn directly. Each preset change invalidates the buffer. The buffer is kept
+  through low-power mode (AOD never draws it; the system may reclaim it).
+  The shadow ramp's smoothness is limited by the display's 16-bit color (about
+  30 distinct steps over the ramp), not by the step count.
 - **Dynamic layer**: hands, digital time, field values, progress arcs, drawn
   every update with `setAntiAlias(true)` for hands and arcs.
-- **Seconds hand (D4)**: high-power only, off by default; redraw limited with
-  `setClip`/`clearClip` to the hand's bounding region.
+- **Seconds hand (D4)**: high-power only, off by default. AMOLED devices get
+  no `onPartialUpdate`, so it is drawn in the full high-power `onUpdate`;
+  `setClip` brings nothing here (N-P3 revised).
 - **Update cadence**: the system calls `onUpdate` once per minute in AOD and
   every second while awake. No timers. `requestUpdate()` only on mode change,
   settings change or Complication callback.
@@ -145,7 +154,7 @@ Declared only in the milestone that needs them, with the reason recorded here
 
 | Permission id | Needed for | Milestone |
 |---|---|---|
-| `SensorHistory` | body battery, stress (F-D2); SpO2, pressure, elevation, temperature history (F-D3) | M3 |
+| `SensorHistory` | body battery (left-top field of the first reference variant, declared in PR 1); stress (F-D2); SpO2, pressure, elevation, temperature history (F-D3) | PR 1 (body battery), M3 (rest) |
 | `ComplicationSubscriber` | training status, recovery time, sleep score, VO2 max, race predictor, calendar (F-D3); hold-to-launch | M5 |
 | `UserProfile` | resting HR (optional) | only if a field needs it |
 
@@ -205,12 +214,12 @@ Other limitations:
 | D8 | `bin/` in git | Ignore and untrack during M0, in its own commit | M0 |
 | D9 | App name and launcher icon | Original name and icon before any release; keep the manifest `id` | M7 |
 | D10 | Distribution | Private sideloading initially; store release optional. A store beta app may be used to test mobile settings | F-C1, F-C7; M6, M7 |
-| D11 | Pure Harmony TiM coverage | Broad functional coverage (hybrid dial, many configurable data fields, themes, AOD, on-device and phone configuration) with an original visual identity; no copied layouts, assets, names or branding | F-V1; all milestones |
+| D11 | Pure Harmony TiM coverage | Functional coverage (hybrid dial, configurable data fields, color presets, AOD, on-device and phone configuration) and, since 2026-12-22, a faithful reproduction of its visual design under authorization from the original developer as reported by the owner. Reference: the five official store preview images, measured at 454 px. Implementation: one shared renderer, presets as data (`Theme.mc`); primitives and system fonts only, no extracted or traced artwork; other assets only if supplied by the developer. Own app name and icon (D9). Variants are added one at a time, each after visual approval of the previous one. Supersedes the earlier "original visual identity" decision | F-V1; all milestones |
 
 ## 5. Open questions (to settle inside their milestone)
 
 | ID | Question | Settled in |
 |---|---|---|
 | Q1 | Support the native `WatchFaceConfig` editor in addition to `getSettingsView()`? Depends on how well 6 slots map to its Complication-typed data slots | M6 (spike first) |
-| Q2 | Is a pool-backed static-layer buffer worth it? | M2 (profiling) |
-| Q3 | Final provisional-target values (N-M1, N-P1-N-P3, N-B2) | end of M2; N-B2 on device in M7 |
+| Q2 | Is a pool-backed static-layer buffer worth it? | **Reopened and settled: yes.** With the original dial, no (22-109 ms). The reference design's smooth shadow ramp (40 large anti-aliased fills) cost ~0.8 s per frame in the simulator; the buffer brings active frames to a median of 121 ms (target 150). Eviction is handled by `layer()` |
+| Q3 | Final provisional-target values (N-M1, N-P1-N-P3, N-B2) | **Settled in M2** for N-M1, N-P1-N-P3 (`REQUIREMENTS.md` §5); N-B2 on device in PR 3 |

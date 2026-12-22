@@ -208,7 +208,7 @@ Other limitations:
 | D8 | `bin/` in git | Ignore and untrack during M0, in its own commit | M0 |
 | D9 | App name and launcher icon | Original name and icon before any release; keep the manifest `id` | M7 |
 | D10 | Distribution | Private sideloading initially; store release optional. A store beta app may be used to test mobile settings | F-C1, F-C7; M6, M7 |
-| D11 | Pure Harmony TiM coverage | Broad functional coverage (hybrid dial, many configurable data fields, themes, AOD, on-device and phone configuration) with an original visual identity; no copied layouts, assets, names or branding | F-V1; all milestones |
+| D11 | Pure Harmony TiM coverage | Functional coverage (hybrid dial, configurable data fields, color presets, AOD, on-device and phone configuration) and, since 2026-12-22, a faithful reproduction of its visual design under authorization from the original developer as reported by the owner. Reference: the five official store preview images, measured at 454 px. Implementation: one shared renderer, presets as data (`Theme.mc`); primitives and system fonts only, no extracted or traced artwork; other assets only if supplied by the developer. Own app name and icon (D9). Variants are added one at a time, each after visual approval of the previous one. Supersedes the earlier "original visual identity" decision | F-V1; all milestones |
 
 ## 5. Open questions (to settle inside their milestone)
 

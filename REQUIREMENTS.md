@@ -12,8 +12,9 @@ files (`compiler.json`, `simulator.json`, `fr970.api.debug.xml`). See
 
 A polished **hybrid watch face** for Forerunner 970: analog hands and a digital
 readout together, with user-selectable data fields and color themes. Functional
-inspiration: Pure Harmony TiM (rich, configurable data on a hybrid dial).
-The name, icon, layout and visual identity are original (D9, D11).
+reference: Pure Harmony TiM (rich, configurable data on a hybrid dial). Its
+visual design is reproduced under the owner-reported authorization of the
+original developer (D11); the name and icon remain the app's own (D9).
 
 ## 2. Target hardware
 
@@ -91,7 +92,8 @@ Manifest permission ids below are the exact ids from the SDK's
   from the Connect IQ Store or as a store **beta app**, not for a sideloaded
   `.prg` (D10, `ARCHITECTURE.md` §3).
 - F-C2 MUST support **≥ 6 color themes** (each: background, primary, secondary,
-  accent, hand color, dim/AOD color). Original palettes only.
+  accent, hand color, dim/AOD color). Palettes follow the reference presets
+  (D11).
 - F-C3 SHOULD support an accent color override.
 - F-C4 MUST apply setting changes live (`onSettingsChanged()` for mobile
   settings, the menu's own callbacks for on-device settings) without restart.
@@ -126,7 +128,9 @@ Manifest permission ids below are the exact ids from the SDK's
 - F-A7 MUST keep the face visible in AOD (users may disable the wake gesture).
 
 ### 4.5 Visual design
-- F-V1 MUST be original; Pure Harmony TiM is a functional reference only.
+- F-V1 MUST reproduce the authorized reference design (D11): each preset is
+  compared with its official preview at 454 px before approval; no artwork is
+  extracted or traced from the previews.
 - F-V2 MUST remain legible in direct sun on AMOLED (contrast ≥ 4.5:1 for text).
 - F-V3 MUST keep data inside the round safe area (nothing within ~6% of the
   bezel except ticks).

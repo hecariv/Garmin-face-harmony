@@ -6,8 +6,13 @@ Read this file first. Then read `REQUIREMENTS.md`, `ARCHITECTURE.md`, `ROADMAP.m
 
 Garmin Connect IQ watch face for the **Forerunner 970** (`fr970`): a hybrid
 (analog + digital) face with customizable data fields and color themes. It takes
-its *functionality* cues from Pure Harmony TiM. The *visual design must be
-original*: no copied layouts, assets, names, or branding.
+its cues from Pure Harmony TiM. The owner reports authorization from the
+original developer (recorded 2026-12-22, `ARCHITECTURE.md` D11) to reproduce
+its *visual design*: match the official preview images' geometry, proportions,
+typography, spacing, hands, icons, backgrounds and metric placement. Everything
+is drawn with primitives and system fonts; no artwork is extracted or traced
+from the previews, and only assets supplied by the authorizing developer may be
+added. The app keeps its own name and launcher icon (D9).
 
 - App type: `watchface`, entry class `first_proyectoApp` (`manifest.xml`).
 - Target: `fr970` only. 454x454 round AMOLED, 16 bpp, API level 6.0 group

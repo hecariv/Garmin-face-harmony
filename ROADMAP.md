@@ -11,7 +11,7 @@ deferred to PR 3 final validation; PR 1 and PR 2 validate in the simulator.
 
 | PR | Milestones | Scope | Status |
 |---|---|---|---|
-| PR 1 — Foundation, dial and AOD | M0, M1, M2 | Repo hygiene and baseline; original hybrid dial (analog hands, digital time, date, existing metrics in six slot positions, typography/icons, AMOLED background); dedicated AOD path; null-safe access to existing metrics | In review |
+| PR 1 — Foundation, dial and AOD | M0, M1, M2 | Repo hygiene and baseline; hybrid dial reproducing the first reference variant (D11: analog hands, digital time, date, metrics in six slot positions, typography/icons, shaded dial); dedicated AOD path; null-safe access to metrics | In review |
 | PR 2 — Data and customization | M3, M4, M5 | Fields registry, themes and settings, Complications | Not started |
 | PR 3 — On-device configuration, localization and final validation | M6, M7 | On-device menu, localization, extended device testing (M2 device AOD check, 48 h AOD soak, battery) | Not started |
 
@@ -39,7 +39,10 @@ updated) applies to every milestone and is not repeated below.
   manifest; launcher icon 24x24 scaled to 65x65. Both removed in M1.
 
 ## M1 — Hybrid dial and visual design (PR 1)
-- Scope: original dial design (D1, D11): analog hour/minute hands plus digital
+- Scope: dial reproducing the first reference variant (D1, D11; the green
+  dial of the third official preview, the only flat front view large enough
+  to measure at 454 px; remaining variants follow its approval, as presets):
+  analog hour/minute hands plus digital
   time, each hideable by a code constant until M4 adds the setting; AMOLED
   friendly background replacing the gray gradient; `Geometry` built in
   `onLayout` (tick polygons, hand outlines, sin/cos table, 6 slot anchors);
@@ -93,7 +96,7 @@ updated) applies to every milestone and is not repeated below.
 ## M4 — Customization and themes (PR 2)
 - Depends on: M1 (palette use in the renderer) and M3 (slot field ids).
 - Scope: `properties.xml`, `settings.xml`, `Config` (sole validation point);
-  ≥ 6 original themes with AOD-dim variants; accent override; settings for
+  the reference color presets (≥ 6) with AOD-dim variants; accent override; settings for
   theme, `Slot1..Slot6`, seconds, analog/digital visibility, tick style;
   live apply via `onSettingsChanged()`.
 - Test: simulator *Edit Application.Properties*: every theme, every field in

@@ -12,8 +12,10 @@ original*: no copied layouts, assets, names, or branding.
 - App type: `watchface`, entry class `first_proyectoApp` (`manifest.xml`).
 - Target: `fr970` only. 454x454 round AMOLED, 16 bpp, API level 6.0 group
   (`minApiLevel="6.0.2"`).
-- **Watch-face memory limit: 131,072 bytes (128 KB)** for code, data and
-  resources loaded at runtime. This is the main design constraint.
+- **Watch-face heap limit: 131,072 bytes (128 KB)** for code, data, stack and
+  objects. This is the main design constraint. Bitmaps, fonts and buffered
+  bitmaps load into a separate, shared 3 MiB graphics pool (API 4.0+) that the
+  system may evict (`ARCHITECTURE.md` §3).
 - SDK installed locally: Connect IQ SDK 9.2.0 (macOS).
   Device data: `~/Library/Application Support/Garmin/ConnectIQ/Devices/fr970/`.
 
@@ -25,15 +27,17 @@ original*: no copied layouts, assets, names, or branding.
 | `source/first-proyectoView.mc` | `WatchFace` subclass, all rendering today |
 | `resources/` | strings, drawables (launcher icon), `layouts/layout.xml` (unused) |
 | `manifest.xml`, `monkey.jungle` | product, permissions, languages, build config |
-| `bin/` | **build output**, currently tracked by git (see Open Decisions in `ARCHITECTURE.md`) |
+| `bin/` | **build output**, still tracked by git; ignored and untracked in M0 (D8) |
 
 ## Rules
 
 1. **Preserve existing code.** Do not delete or rewrite `source/*.mc` wholesale.
    Evolve it in small steps, one roadmap milestone per change. Keep the current
    look working until a milestone explicitly replaces it.
-2. **One milestone at a time.** Each milestone in `ROADMAP.md` must build, run
-   in the simulator, and pass its own acceptance checks before the next starts.
+2. **One milestone per change.** Each milestone in `ROADMAP.md` is its own
+   branch and must build, run in the simulator, and pass its own acceptance
+   checks before it merges. Independent milestones may run in parallel only as
+   the roadmap's dependency graph allows.
 3. **Never hand-edit** `bin/`, `manifest.xml`'s generated header comment, or
    anything under `bin/gen`.
 4. **Null-safety is mandatory.** Every `ActivityMonitor`, `Weather`,
@@ -48,9 +52,12 @@ original*: no copied layouts, assets, names, or branding.
    be localized. The current code has Spanish literals ("PASOS"); migrate them
    when touched.
 8. **Do not add permissions** to `manifest.xml` without recording why in
-   `ARCHITECTURE.md`.
+   `ARCHITECTURE.md` §2.6. Use the exact ids from the SDK (`SensorHistory`,
+   `ComplicationSubscriber`, `UserProfile`).
 9. **No network, no background service** unless a milestone requires it.
 10. Comments in code: English for new code. Existing Spanish comments may stay.
+11. **Settings are validated in one place** (`Config.load()`), whichever path
+    wrote them: mobile settings, the on-device menu or defaults.
 
 ## Build and test
 
@@ -69,15 +76,22 @@ $SDK/monkeydo bin/firstproyecto.prg fr970
 - Treat compiler warnings as defects; build with `-w` and keep it clean.
 - Use the simulator for layout and logic. Use a **real FR970** (or the
   simulator's low-power / burn-in settings) before closing any AOD milestone.
-- Simulator memory and "Profiler" views are the source of truth for the 128 KB
-  budget. Record the peak after each milestone in `ROADMAP.md`.
+- Simulator memory and "Profiler" views are the source of truth for the heap
+  and pool budgets; *File > View Screen Heat Map* for AOD lit pixels and
+  luminance (< 10% each). Record the numbers after each milestone in
+  `ROADMAP.md`.
+- Test settings with *File > Edit Persistent Storage > Edit
+  Application.Properties*. A sideloaded `.prg` has no Garmin Connect settings;
+  use the on-device menu or a store beta app (`ARCHITECTURE.md` §3).
+- Sideloading to newer devices needs SDK 7.4.3 or later (installed: 9.2.0).
 
 ## Definition of done (per milestone)
 
 - Builds with zero warnings for `fr970`.
 - Runs in the simulator in both active and low-power modes without exceptions.
 - Every data source handles `null` and "unavailable".
-- Peak memory and per-update time recorded and within budget (`REQUIREMENTS.md`).
+- Peak memory and per-update time recorded; documented limits met and
+  provisional (P) targets met or revised with measurements (`REQUIREMENTS.md` §5).
 - Docs updated if behavior or architecture changed.
 
 ## Git

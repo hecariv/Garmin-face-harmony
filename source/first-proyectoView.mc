@@ -215,10 +215,10 @@ class first_proyectoView extends WatchUi.WatchFace {
     // Two footprints, offset like a stride.
     function drawStepsIcon(dc as Dc, x as Number, y as Number) as Void {
         dc.setColor(C_SECOND, Graphics.COLOR_TRANSPARENT);
-        dc.fillEllipse(x - 5, y - 1, 4, 6);
-        dc.fillCircle(x - 5, y + 8, 3);
-        dc.fillEllipse(x + 5, y - 6, 4, 6);
-        dc.fillCircle(x + 5, y + 3, 3);
+        dc.fillEllipse(x - 5, y - 2, 3, 6);
+        dc.fillEllipse(x - 5, y + 8, 3, 2);
+        dc.fillEllipse(x + 5, y - 8, 3, 6);
+        dc.fillEllipse(x + 5, y + 2, 3, 2);
     }
 
     // Escalera (pisos subidos): three steps rising to the right.
@@ -345,12 +345,24 @@ class first_proyectoView extends WatchUi.WatchFace {
         dc.fillPolygon(g.minTip);
     }
 
-    // AOD: 2 px outlines only (few lit pixels, no filled area).
-    function drawHandsOutline(dc as Dc, color as Number) as Void {
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+    // AOD: 2 px outlines; each hand is first filled with black (unlit) so
+    // the minute hand occludes the hour hand and the digits cleanly. A small
+    // hollow pivot moves with the burn-in shift (no fixed hub, F-A4).
+    function drawHandsOutline(dc as Dc, color as Number, px as Number, py as Number) as Void {
+        var g = _geo;
         dc.setPenWidth(2);
-        outline(dc, _geo.hourPts);
-        outline(dc, _geo.minPts);
+        dc.setColor(C_BG, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(g.hourPts);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        outline(dc, g.hourPts);
+        dc.setColor(C_BG, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(g.minPts);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        outline(dc, g.minPts);
+        dc.setColor(C_BG, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(px, py, 6);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(px, py, 5);
     }
 
     private function outline(dc as Dc, pts as Array<Point2D>) as Void {
@@ -414,7 +426,7 @@ class first_proyectoView extends WatchUi.WatchFace {
 
         if (SHOW_ANALOG || !SHOW_DIGITAL) {
             updateHands(clock, true, dx, dy);
-            drawHandsOutline(dc, C_AOD);
+            drawHandsOutline(dc, C_AOD, g.cx + dx, g.cy + dy);
         }
     }
 

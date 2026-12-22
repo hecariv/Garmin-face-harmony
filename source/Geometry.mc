@@ -28,10 +28,10 @@ class Geometry {
     // Hand outlines in local coordinates, flat [across, along, ...] with
     // "along" pointing from the pivot to the tip. Halo = same shape grown by
     // ~3 px, drawn in the background color to separate hands from digits.
-    const HOUR_SHAPE = [-6, -20, 6, -20, 8, 78, 0, 118, -8, 78];
-    const HOUR_HALO  = [-9, -23, 9, -23, 11, 78, 0, 123, -11, 78];
-    const MIN_SHAPE  = [-5, -24, 5, -24, 6, 150, 0, 184, -6, 150];
-    const MIN_HALO   = [-8, -27, 8, -27, 9, 150, 0, 189, -9, 150];
+    const HOUR_SHAPE = [-6, -14, 6, -14, 8, 78, 0, 118, -8, 78];
+    const HOUR_HALO  = [-9, -16, 9, -16, 11, 78, 0, 123, -11, 78];
+    const MIN_SHAPE  = [-5, -16, 5, -16, 6, 150, 0, 184, -6, 150];
+    const MIN_HALO   = [-8, -18, 8, -18, 9, 150, 0, 189, -9, 150];
     const MIN_TIP    = [-6, 150, 0, 184, 6, 150];
 
     // Rotated hand points, preallocated and rewritten in place.
@@ -98,7 +98,7 @@ class Geometry {
         // Slot anchors and text rows, scaled from the 454 px design. All
         // stay within radius 190 (F-V3 safe area: >= 6% from the bezel).
         slots = [
-            pt(0, -130, u),   // 0 top
+            pt(0, -138, u),   // 0 top
             pt(-124, 16, u),  // 1 left
             pt(124, 16, u),   // 2 right
             pt(-80, 94, u),   // 3 lower left

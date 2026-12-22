@@ -21,11 +21,11 @@ function handAnglesTest(logger as Logger) as Boolean {
         var m = c[1] as Number;
         var ha = ((h % 12) * 60 + m) * Math.PI / 360.0;
         var ma = m * Math.PI / 30.0;
-        g.rotate(g.HOUR_SHAPE, g.hourPts, Math.sin(ha).toFloat(), Math.cos(ha).toFloat(), g.cx, g.cy);
-        g.rotate(g.MIN_SHAPE, g.minPts, Math.sin(ma).toFloat(), Math.cos(ma).toFloat(), g.cx, g.cy);
-        // Tip is point index 3 of each shape.
-        var hd = GeoTestUtil.tipAngle(g.hourPts[3], g.cx, g.cy);
-        var md = GeoTestUtil.tipAngle(g.minPts[3], g.cx, g.cy);
+        g.rotate(g.HOUR_BODY, g.hourPts, Math.sin(ha).toFloat(), Math.cos(ha).toFloat(), g.cx, g.cy);
+        g.rotate(g.MIN_BODY, g.minPts, Math.sin(ma).toFloat(), Math.cos(ma).toFloat(), g.cx, g.cy);
+        // Tip is point index g.TIP of each body shape.
+        var hd = GeoTestUtil.tipAngle(g.hourPts[g.TIP], g.cx, g.cy);
+        var md = GeoTestUtil.tipAngle(g.minPts[g.TIP], g.cx, g.cy);
         logger.debug(Lang.format("$1$:$2$ hour=$3$ min=$4$", [h, m, hd, md]));
         if (GeoTestUtil.angleDiff(hd, c[2] as Float) > 1.0 || GeoTestUtil.angleDiff(md, c[3] as Float) > 1.0) {
             return false;
@@ -42,11 +42,11 @@ function slotsInSafeAreaTest(logger as Logger) as Boolean {
         var p = g.slots[i];
         var dx = (p[0] as Number) - g.cx;
         var dy = (p[1] as Number) - g.cy;
-        // Anchor plus ~40 px half extent of a slot must stay inside r=200
-        // (>= 6% from the bezel, F-V3).
-        var r = Math.sqrt(dx * dx + dy * dy) + 40;
+        // Anchor plus a 20 px icon half extent must stay inside r=213
+        // (>= 6% from the bezel, F-V3; values run inward from the icon).
+        var r = Math.sqrt(dx * dx + dy * dy) + 20;
         logger.debug("slot " + i + " r=" + r);
-        if (r > 200) {
+        if (r > 213) {
             return false;
         }
     }
@@ -66,7 +66,7 @@ function burnInShiftTest(logger as Logger) as Boolean {
 
 (:test)
 function metricsNeverNullTest(logger as Logger) as Boolean {
-    for (var id = 0; id <= 7; id++) {
+    for (var id = 0; id <= 9; id++) {
         var s = Metrics.text(id);
         if (s.length() == 0) {
             return false;

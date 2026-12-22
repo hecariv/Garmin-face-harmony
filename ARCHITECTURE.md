@@ -79,11 +79,17 @@ FaceDelegate
 - **Default: precomputed vector geometry.** Tick polygons, hand outlines and
   sin/cos lookup tables are built once in `onLayout`; `onUpdate` only rotates
   and draws. No `Math.sin/cos` for static geometry in `onUpdate`.
-- **Optional, only if M2 profiling shows the static layer dominates
-  `onUpdate`:** render the static dial once into a pool-backed buffer
-  (`Graphics.createBufferedBitmap`) and blit it. Because the pool can evict the
-  buffer, the code must check the reference and re-render on loss. Each theme
-  change invalidates the buffer.
+- **Static dial layer (in use since the first reference variant, D11):** the
+  shaded face (40-step offset-circle shadow ramp), rim, crosshair, hour bars and
+  their drop shadows are rendered once into a pool-backed buffer
+  (`Graphics.createBufferedBitmap`, 454x454 at 16 bpp, about 412 KB) and
+  blitted each frame; drawing them directly cost about 0.8 s per frame in the
+  simulator. Because the pool can evict the buffer, `layer()` checks the
+  reference and re-renders on loss; if the pool cannot hold it, the dial is
+  drawn directly. Each preset change invalidates the buffer. The buffer is kept
+  through low-power mode (AOD never draws it; the system may reclaim it).
+  The shadow ramp's smoothness is limited by the display's 16-bit color (about
+  30 distinct steps over the ramp), not by the step count.
 - **Dynamic layer**: hands, digital time, field values, progress arcs, drawn
   every update with `setAntiAlias(true)` for hands and arcs.
 - **Seconds hand (D4)**: high-power only, off by default. AMOLED devices get
@@ -148,7 +154,7 @@ Declared only in the milestone that needs them, with the reason recorded here
 
 | Permission id | Needed for | Milestone |
 |---|---|---|
-| `SensorHistory` | body battery, stress (F-D2); SpO2, pressure, elevation, temperature history (F-D3) | M3 |
+| `SensorHistory` | body battery (left-top field of the first reference variant, declared in PR 1); stress (F-D2); SpO2, pressure, elevation, temperature history (F-D3) | PR 1 (body battery), M3 (rest) |
 | `ComplicationSubscriber` | training status, recovery time, sleep score, VO2 max, race predictor, calendar (F-D3); hold-to-launch | M5 |
 | `UserProfile` | resting HR (optional) | only if a field needs it |
 
@@ -215,5 +221,5 @@ Other limitations:
 | ID | Question | Settled in |
 |---|---|---|
 | Q1 | Support the native `WatchFaceConfig` editor in addition to `getSettingsView()`? Depends on how well 6 slots map to its Complication-typed data slots | M6 (spike first) |
-| Q2 | Is a pool-backed static-layer buffer worth it? | **Settled in M2: no.** Active frames are 22-109 ms (target 150) with 0 resource allocations per update; a 412 KB evictable buffer is not justified |
+| Q2 | Is a pool-backed static-layer buffer worth it? | **Reopened and settled: yes.** With the original dial, no (22-109 ms). The reference design's smooth shadow ramp (40 large anti-aliased fills) cost ~0.8 s per frame in the simulator; the buffer brings active frames to a median of 121 ms (target 150). Eviction is handled by `layer()` |
 | Q3 | Final provisional-target values (N-M1, N-P1-N-P3, N-B2) | **Settled in M2** for N-M1, N-P1-N-P3 (`REQUIREMENTS.md` §5); N-B2 on device in PR 3 |

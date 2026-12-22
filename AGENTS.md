@@ -31,6 +31,7 @@ added. The app keeps its own name and launcher icon (D9).
 | `source/first-proyectoApp.mc` | `AppBase` subclass, returns the initial view |
 | `source/first-proyectoView.mc` | `WatchFace` subclass: active and AOD render paths, icons |
 | `source/Geometry.mc` | static dial geometry built in `onLayout`, hand rotation, burn-in shift |
+| `source/Theme.mc` | color presets as data (palette + flags); only GREEN until the first variant is approved |
 | `source/Metrics.mc` | null-safe readers for the slot metrics (registry comes in M3) |
 | `source/GeometryTest.mc` | unit tests (`--unit-test`, `monkeydo ... -t`) |
 | `resources/` | strings, drawables (launcher icon) |

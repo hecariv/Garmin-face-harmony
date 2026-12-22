@@ -160,9 +160,11 @@ Manifest permission ids below are the exact ids from the SDK's
 
 Provisional targets are re-evaluated once, at the end of M2, from measured
 numbers; the result is recorded in `ROADMAP.md`. End of M2 (2026-12-22,
-simulator): N-M1 met (22.2 KB peak), N-P1 met (22-109 ms), N-P2 met (max
-30 ms), N-P3 revised (above), N-A1 met (1.45% luminance, 3.58% lit). The
-targets stay as written; N-B2 is measured on device in PR 3.
+simulator, first reference variant): N-M1 met (37.3 KB peak), N-P1 met
+(median 121 ms, p95 168 ms; a few frames reach ~200 ms), N-P2 met at the 95th
+percentile (median 12 ms, p95 14 ms; 2 of 1,446 frames over 40 ms), N-P3
+revised (above), N-A1 met (1.48% peak luminance over 24 h, 3.41% lit). The
+targets stay as written; N-B2 and on-device timing are measured in PR 3.
 
 ## 6. Technical limitations (summary; detail in ARCHITECTURE.md §3)
 

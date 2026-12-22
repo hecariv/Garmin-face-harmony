@@ -165,10 +165,14 @@ Provisional targets (P) are in `REQUIREMENTS.md` §5.
 | Milestone | Date | Peak heap | Peak pool | Active `onUpdate` ms | AOD `onUpdate` ms | AOD lit % / luminance % | Notes |
 |---|---|---|---|---|---|---|---|
 | M0 | 2026-12-22 | 10.5 KB (8.4 KB steady) | n/m | n/m (no timing hook) | same as active (no AOD path) | lit: ~100% / luminance 71.06% | baseline; **AOD fails**: simulator shuts the screen off, burn-in detected |
-| M1+M2 | 2026-12-22 | 22.2 KB (19.9 KB steady) of 123.8 KB | no pool failures (4 vector fonts) | 22-109 (seconds on: 81-96) | median 12, max 30 (1,449 frames, 24 h sim) | lit 3.58% / luminance 1.45% peak (24 h sim) | no burn-in in 24 h sim; 0 resource allocations per `onUpdate` |
+| M1+M2 | 2026-12-22 | 22.2 KB (19.9 KB steady) of 123.8 KB | no pool failures (4 vector fonts) | 22-109 (seconds on: 81-96) | median 12, max 30 (1,449 frames, 24 h sim) | lit 3.58% / luminance 1.45% peak (24 h sim) | first design (original dial); superseded by the row below |
+| M1+M2, first reference variant (D11) | 2026-12-22 | 37.3 KB of 123.8 KB | no pool failures (7 vector fonts + 412 KB static dial layer, computed 454x454x16 bpp) | median 121, p95 168, range 76-208 (48 frames; first frame 1.0 s builds the layer and loads fonts); seconds hand on | median 12, p95 14, max 68; 2 of 1,446 frames over 40 ms (51, 68) | lit 3.41% / luminance 1.59% (single frame); 24 h sim: peak luminance 1.48%, no burn-in | static layer (Q2 reopened); active frames throttled to 800+ ms when the simulator sits idle in the background, excluded |
 
 Measurement notes: heap from *File > View Memory*; AOD luminance from the
 *Screen Heat Map* 24 h simulation; lit % counted from a 454x454 *Save Screen
 Capture* of the AOD frame (any non-black pixel inside the round screen,
 anti-aliasing included); frame times from the debug-only `logFrame` hook
-(`System.getTimer`), simulator timing only.
+(`System.getTimer`), simulator timing only. The simulator slows to 800+ ms
+per frame when it is idle in the background (it sits at ~95% CPU), so active
+timings are taken from runs where it was being driven; such throttled frames
+are excluded and stated in the Notes column.

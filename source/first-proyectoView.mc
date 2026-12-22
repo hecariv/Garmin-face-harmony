@@ -4,335 +4,455 @@ import Toybox.System;
 import Toybox.WatchUi;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
-import Toybox.ActivityMonitor;
 import Toybox.Math;
-import Toybox.Weather;
 
+// Hybrid watch face: analog hands over a digital time, date and six data
+// slots on a black AMOLED dial. Two render paths:
+//   ACTIVE  full dial (drawActive)
+//   AOD     dedicated low-power frame (drawAod): black, thin outlines,
+//           time + date + battery only, burn-in shift. See ARCHITECTURE §2.3.
 class first_proyectoView extends WatchUi.WatchFace {
+
+    // --- Visibility constants until M4 turns them into settings (D1, D4) ---
+    const SHOW_ANALOG = true;
+    const SHOW_DIGITAL = true;
+    const SHOW_SECONDS = false;  // off by default, never drawn in AOD
+
+    // --- Palette (original "graphite and ember"; M4 makes it a theme) ---
+    const C_BG = 0x000000;
+    const C_TEXT = 0xF2F2F2;     // 19.6:1 on black
+    const C_SECOND = 0xA3ABB5;   // icons, date, labels: 8.9:1
+    const C_DIM = 0x4A5058;      // minute ticks, ring (decorative, not text)
+    const C_RING = 0x1C2026;
+    const C_ACCENT = 0xFF7A1F;   // ember orange: 8.0:1
+    const C_HAND = 0xF5F5F5;
+    const C_WARN = 0xFF453A;
+    const C_AOD = 0x8C8C8C;      // single dim hue for AOD
+    const C_AOD_DIM = 0x505050;
+
+    // Default slot assignment: the metrics the original face displayed.
+    // Order matches Geometry.slots: top, left, right, lower left,
+    // lower right, bottom.
+    const SLOT_FIELDS = [
+        Metrics.F_TEMPERATURE, Metrics.F_STEPS, Metrics.F_BATTERY,
+        Metrics.F_FLOORS, Metrics.F_ACTIVE_MIN, Metrics.F_NOTIFICATIONS
+    ];
+
+    private var _geo as Geometry;
+    private var _sleeping as Boolean = false;
+    private var _lastHandMin as Number = -1;
+    private var _lastHandAod as Boolean = false;
+
+    // Fonts are loaded once in onLayout; vector fonts live in the graphics
+    // pool. Each falls back to a system font if the face is missing.
+    private var _fTime as FontType = Graphics.FONT_NUMBER_HOT;
+    private var _fTimeAod as FontType = Graphics.FONT_NUMBER_HOT;
+    private var _fValue as FontType = Graphics.FONT_SMALL;
+    private var _fDate as FontType = Graphics.FONT_TINY;
+    private var _fSmall as FontType = Graphics.FONT_XTINY;
 
     function initialize() {
         WatchFace.initialize();
+        _geo = new Geometry();
     }
 
     function onLayout(dc as Dc) as Void {
+        _geo.build(dc.getWidth(), dc.getHeight());
+        _fTime = loadFont("RobotoCondensedBold", 92, Graphics.FONT_NUMBER_HOT);
+        _fTimeAod = loadFont("RobotoCondensedRegular", 92, Graphics.FONT_NUMBER_HOT);
+        _fValue = loadFont("RobotoCondensedBold", 34, Graphics.FONT_SMALL);
+        _fDate = loadFont("RobotoCondensedRegular", 30, Graphics.FONT_TINY);
+        _fSmall = loadFont("RobotoCondensedRegular", 26, Graphics.FONT_XTINY);
+        _lastHandMin = -1;
+    }
+
+    private function loadFont(face as String, size as Number, fallback as FontType) as FontType {
+        var f = Graphics.getVectorFont({:face => face, :size => size});
+        return f != null ? f : fallback;
     }
 
     function onShow() as Void {
     }
 
     function onUpdate(dc as Dc) as Void {
-        var width = dc.getWidth();
-        var height = dc.getHeight();
-        var cx = width / 2;
-        var cy = height / 2;
+        var t0 = System.getTimer();
+        var clock = System.getClockTime();
+        dc.setAntiAlias(true);
+        dc.setColor(C_BG, C_BG);
+        dc.clear();
 
-        drawGradientBackground(dc, cx, cy, width, height);
-
-        var crossMargin = (width * 0.12).toNumber();
-        var centerGap = 18; // hueco donde la cruz NO se toca en el centro
-
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(3);
-        // Vertical: arriba y abajo, con hueco alrededor de cy
-        dc.drawLine(cx, crossMargin, cx, cy - centerGap);
-        dc.drawLine(cx, cy + centerGap, cx, height - crossMargin);
-        // Horizontal: izquierda y derecha, con hueco alrededor de cx
-        dc.drawLine(crossMargin, cy, cx - centerGap, cy);
-        dc.drawLine(cx + centerGap, cy, width - crossMargin, cy);
-
-        drawTickMarks(dc, cx, cy, width);
-        drawDateAndInfo(dc, cx, cy);
-        drawNotifAndHour(dc, cx, cy);
-        drawMetrics(dc, cx, cy, height);
-        drawMinuteAndBattery(dc, cx, cy, height);
+        if (_sleeping) {
+            drawAod(dc, clock);
+        } else {
+            drawActive(dc, clock);
+        }
+        logFrame(t0);
     }
 
-    function drawGradientBackground(dc as Dc, cx as Number, cy as Number, width as Number, height as Number) as Void {
-        var maxR = (Math.sqrt((cx * cx + cy * cy).toFloat())).toNumber();
-        var steps = 24;
+    // =========================================================
+    // ACTIVE PATH
+    // =========================================================
 
-        var edgeColor = 0xA0A0A0;
-        var centerColor = 0xEDEDED;
-
-        for (var i = 0; i < steps; i++) {
-            var t = i.toFloat() / (steps - 1);
-            var r = maxR - (maxR * i) / steps;
-
-            dc.setColor(interpolateColor(edgeColor, centerColor, t), Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(cx, cy, r);
+    function drawActive(dc as Dc, clock as ClockTime) as Void {
+        drawDial(dc);
+        for (var i = 0; i < 6; i++) {
+            drawSlot(dc, i, SLOT_FIELDS[i] as Number);
+        }
+        drawDateAndInfo(dc, 0, 0, C_SECOND, _fDate);
+        if (SHOW_DIGITAL) {
+            drawDigitalTime(dc, clock, 0, 0, C_TEXT, _fTime);
+        }
+        if (SHOW_ANALOG || !SHOW_DIGITAL) {
+            updateHands(clock, false, 0, 0);
+            drawHandsFilled(dc);
+            if (SHOW_SECONDS) {
+                drawSecondsHand(dc, clock.sec);
+            }
+            drawHub(dc);
         }
     }
 
-    function interpolateColor(c1 as Number, c2 as Number, t as Float) as Number {
-        var r1 = (c1 >> 16) & 0xFF;
-        var g1 = (c1 >> 8) & 0xFF;
-        var b1 = c1 & 0xFF;
+    // Black background (no fill beyond clear), subtle ring, minute ticks and
+    // hour markers from precomputed geometry. AOD: not drawn (F-A4, F-A6).
+    function drawDial(dc as Dc) as Void {
+        var g = _geo;
+        dc.setPenWidth(2);
+        dc.setColor(C_RING, Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(g.cx, g.cy, g.ringR);
 
-        var r2 = (c2 >> 16) & 0xFF;
-        var g2 = (c2 >> 8) & 0xFF;
-        var b2 = c2 & 0xFF;
+        dc.setPenWidth(2);
+        dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
+        var t = g.minuteTicks;
+        for (var i = 0; i < 60; i++) {
+            if (i % 5 != 0) {
+                dc.drawLine(t[i * 4], t[i * 4 + 1], t[i * 4 + 2], t[i * 4 + 3]);
+            }
+        }
+        for (var h = 0; h < 12; h++) {
+            dc.setColor(h == 0 ? C_ACCENT : C_TEXT, Graphics.COLOR_TRANSPARENT);
+            dc.fillPolygon(g.hourMarks[h]);
+        }
+    }
 
-        var r = (r1 + (r2 - r1) * t).toNumber();
-        var g = (g1 + (g2 - g1) * t).toNumber();
-        var b = (b1 + (b2 - b1) * t).toNumber();
+    // One data slot: icon above its value. The top slot is a single row
+    // (icon left of value) to leave room for the digital time.
+    // AOD: slots are not drawn; drawAod shows battery only (F-A5).
+    function drawSlot(dc as Dc, index as Number, field as Number) as Void {
+        var p = _geo.slots[index];
+        var x = p[0] as Number;
+        var y = p[1] as Number;
+        var value = Metrics.text(field);
+        var valueColor = C_TEXT;
+        if (field == Metrics.F_BATTERY) {
+            var b = Metrics.batteryLevel();
+            if (b >= 0 && b <= 15) {
+                valueColor = C_WARN;
+            }
+        }
 
-        return (r << 16) | (g << 8) | b;
+        if (index == 0) {
+            var tw = dc.getTextWidthInPixels(value, _fValue);
+            var iconW = 22;
+            var gap = 8;
+            var left = x - (iconW + gap + tw) / 2;
+            drawFieldIcon(dc, field, left + iconW / 2, y);
+            dc.setColor(valueColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(left + iconW + gap, y, _fValue, value,
+                Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        } else {
+            drawFieldIcon(dc, field, x, y - 20);
+            dc.setColor(valueColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x, y + 12, _fValue, value,
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+    }
+
+    function drawFieldIcon(dc as Dc, field as Number, x as Number, y as Number) as Void {
+        switch (field) {
+            case Metrics.F_STEPS:
+                drawStepsIcon(dc, x, y);
+                break;
+            case Metrics.F_FLOORS:
+                drawStairsIcon(dc, x, y);
+                break;
+            case Metrics.F_ACTIVE_MIN:
+                drawStopwatchIcon(dc, x, y, 18);
+                break;
+            case Metrics.F_BATTERY:
+                drawBatteryIcon(dc, x, y, Metrics.batteryLevel());
+                break;
+            case Metrics.F_TEMPERATURE:
+                drawThermometerIcon(dc, x, y);
+                break;
+            case Metrics.F_NOTIFICATIONS:
+                drawEnvelopeIcon(dc, x, y, 24, 16, Metrics.notificationCount());
+                break;
+        }
     }
 
     // =========================================================
     // ICONOS DIBUJADOS A MANO (sin bitmaps, todo con primitivas)
+    // All icons: ~22 px, 2 px strokes, secondary color, primitives only (no
+    // point arrays, so nothing is allocated). Not drawn in AOD.
     // =========================================================
 
-    // Sobre de notificación con globo de conteo arriba-derecha
+    // Sobre de notificación; an accent dot replaces the old count badge
+    // because the count is now the slot value.
     function drawEnvelopeIcon(dc as Dc, x as Number, y as Number, w as Number, h as Number, count as Number) as Void {
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(C_SECOND, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
-        dc.drawRectangle(x - w / 2, y - h / 2, w, h);
-        // Solapa del sobre (dos líneas formando una V)
-        dc.drawLine(x - w / 2, y - h / 2, x, y + h / 6);
-        dc.drawLine(x + w / 2, y - h / 2, x, y + h / 6);
-        dc.setPenWidth(1);
-
-        // Globo de conteo
-        var badgeR = h / 2;
-        var badgeX = x + w / 2;
-        var badgeY = y - h / 2;
-        dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(badgeX, badgeY, badgeR);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(
-            badgeX, badgeY,
-            Graphics.FONT_XTINY,
-            count.toString(),
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
-        );
+        dc.drawRoundedRectangle(x - w / 2, y - h / 2, w, h, 3);
+        dc.drawLine(x - w / 2 + 2, y - h / 2 + 2, x, y + 1);
+        dc.drawLine(x + w / 2 - 2, y - h / 2 + 2, x, y + 1);
+        if (count > 0) {
+            dc.setColor(C_BG, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(x + w / 2, y - h / 2, 6);
+            dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(x + w / 2, y - h / 2, 4);
+        }
     }
 
-    // Rayo de batería
-    function drawLightningIcon(dc as Dc, cx as Number, cy as Number, s as Number) as Void {
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        var pts = [
-            [(cx + s * 0.15).toNumber(), (cy - s * 0.5).toNumber()],
-            [(cx - s * 0.20).toNumber(), (cy + s * 0.05).toNumber()],
-            [cx, (cy + s * 0.05).toNumber()],
-            [(cx - s * 0.15).toNumber(), (cy + s * 0.5).toNumber()],
-            [(cx + s * 0.20).toNumber(), (cy - s * 0.05).toNumber()],
-            [cx, (cy - s * 0.05).toNumber()]
-        ];
-        dc.fillPolygon(pts);
+    // Two footprints, offset like a stride.
+    function drawStepsIcon(dc as Dc, x as Number, y as Number) as Void {
+        dc.setColor(C_SECOND, Graphics.COLOR_TRANSPARENT);
+        dc.fillEllipse(x - 5, y - 1, 4, 6);
+        dc.fillCircle(x - 5, y + 8, 3);
+        dc.fillEllipse(x + 5, y - 6, 4, 6);
+        dc.fillCircle(x + 5, y + 3, 3);
     }
 
-    // Montaña (pisos subidos / elevación)
-    function drawMountainIcon(dc as Dc, cx as Number, cy as Number, s as Number) as Void {
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        var pts = [
-            [cx, cy - s / 2],
-            [cx - s / 2, cy + s / 2],
-            [cx + s / 2, cy + s / 2]
-        ];
-        dc.fillPolygon(pts);
+    // Escalera (pisos subidos): three steps rising to the right.
+    function drawStairsIcon(dc as Dc, x as Number, y as Number) as Void {
+        dc.setColor(C_SECOND, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(3);
+        dc.drawLine(x - 11, y + 9, x - 4, y + 9);
+        dc.drawLine(x - 4, y + 9, x - 4, y + 2);
+        dc.drawLine(x - 4, y + 2, x + 3, y + 2);
+        dc.drawLine(x + 3, y + 2, x + 3, y - 5);
+        dc.drawLine(x + 3, y - 5, x + 10, y - 5);
+        dc.drawLine(x + 10, y - 5, x + 10, y - 11);
     }
 
     // Cronómetro (minutos activos)
     function drawStopwatchIcon(dc as Dc, cx as Number, cy as Number, s as Number) as Void {
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(C_SECOND, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
-        dc.drawCircle(cx, cy, s / 2);
-        // Botón arriba
-        dc.fillRectangle(cx - 2, cy - s / 2 - 4, 4, 4);
-        // Manecilla
-        dc.drawLine(cx, cy, cx, cy - s / 2 + 3);
-        dc.setPenWidth(1);
+        dc.drawCircle(cx, cy + 2, s / 2);
+        dc.fillRectangle(cx - 3, cy - s / 2 - 5, 6, 3);
+        dc.drawLine(cx, cy - s / 2 - 2, cx, cy - s / 2 + 1);
+        dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.drawLine(cx, cy + 2, cx + 4, cy - 3);
     }
 
-// Marcas tipo manecillas de reloj alrededor del borde, con sombreado 3D
-// (luz simulada desde arriba-izquierda, sombra hacia abajo-derecha)
-function drawTickMarks(dc as Dc, cx as Number, cy as Number, width as Number) as Void {
-    var numTicks = 12;
-    var outerR = width / 2 - 0;
-    var innerR = width / 2 - 30;
-
-    var shadowDx = 2;
-    var shadowDy = 1;
-
-    for (var i = 0; i < numTicks; i++) {
-        var angle = (i * 2 * Math.PI) / numTicks;
-        var sinA = Math.sin(angle);
-        var cosA = Math.cos(angle);
-
-        var x1 = cx + outerR * sinA;
-        var y1 = cy - outerR * cosA;
-        var x2 = cx + innerR * sinA;
-        var y2 = cy - innerR * cosA;
-
-        var perpX = cosA;
-        var perpY = sinA;
-
-        // Capa 1: sombra oscura, desplazada, la más gruesa (antes penWidth 9 -> hw 4.5)
-        drawTickRect(dc, x1, y1, x2, y2, perpX, perpY, 8.0, 0x505050, shadowDx, shadowDy);
-
-        // Capa 2: sombra un poco más oscura (antes penWidth 8 -> hw 4.0)
-        drawTickRect(dc, x1, y1, x2, y2, perpX, perpY, 7.5, 0x333333, 1, 1);
-
-        // Capa 3: negro sólido, sin desplazar (antes penWidth 7 -> hw 3.5)
-        drawTickRect(dc, x1, y1, x2, y2, perpX, perpY, 7.0, Graphics.COLOR_BLACK, 0, 0);
-    }
-}
-
-function drawTickRect(dc as Dc, x1 as Float, y1 as Float, x2 as Float, y2 as Float, perpX as Float, perpY as Float, hw as Float, color as Number, dx as Number, dy as Number) as Void {
-    dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-
-    var pts = [
-        [Math.round(x1 + perpX * hw + dx).toNumber(), Math.round(y1 + perpY * hw + dy).toNumber()],
-        [Math.round(x1 - perpX * hw + dx).toNumber(), Math.round(y1 - perpY * hw + dy).toNumber()],
-        [Math.round(x2 - perpX * hw + dx).toNumber(), Math.round(y2 - perpY * hw + dy).toNumber()],
-        [Math.round(x2 + perpX * hw + dx).toNumber(), Math.round(y2 + perpY * hw + dy).toNumber()]
-    ];
-    dc.fillPolygon(pts);
-}
-
-    // =========================================================
-    // SECCIONES DEL WATCH FACE
-    // =========================================================
-
-    function drawDateAndInfo(dc as Dc, cx as Number, cy as Number) as Void {
-        var now = Time.now();
-        var info = Gregorian.info(now, Time.FORMAT_MEDIUM);
-        var dateLine = Lang.format("$1$ - $2$ $3$", [info.day_of_week, info.day, info.month]);
-        var edgeX = cx - 10; // borde derecho del texto, pegado a la línea
-
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-
-        dc.drawText(
-            edgeX, cy - 34,
-            Graphics.FONT_SMALL,
-            getTemperatureString(),
-            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER
-        );
-
-        dc.drawText(
-            edgeX, cy - 12,
-            Graphics.FONT_XTINY,
-            dateLine,
-            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER
-        );
-    }
-
-    // Temperatura actual si el dispositivo soporta Toybox.Weather;
-    // si no hay dato disponible (o el modelo no lo soporta), muestra "--°"
-    function getTemperatureString() as String {
-        var conditions = Weather.getCurrentConditions();
-        if (conditions != null && conditions.temperature != null) {
-            return conditions.temperature.format("%d") + "°";
+    // Battery outline with a fill proportional to the level; red when low.
+    function drawBatteryIcon(dc as Dc, x as Number, y as Number, level as Number) as Void {
+        var w = 24;
+        var h = 13;
+        dc.setColor(C_SECOND, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        dc.drawRoundedRectangle(x - w / 2 - 2, y - h / 2, w, h, 3);
+        dc.fillRectangle(x + w / 2 - 1, y - 3, 3, 6);
+        if (level > 0) {
+            var fw = ((w - 6) * (level > 100 ? 100 : level)) / 100;
+            if (fw < 2) {
+                fw = 2;
+            }
+            dc.setColor(level <= 15 ? C_WARN : C_SECOND, Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(x - w / 2 + 1, y - h / 2 + 3, fw, h - 6);
         }
-        return "--°";
     }
 
-    function drawNotifAndHour(dc as Dc, cx as Number, cy as Number) as Void {
+    function drawThermometerIcon(dc as Dc, x as Number, y as Number) as Void {
+        dc.setColor(C_SECOND, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        dc.drawRoundedRectangle(x - 3, y - 12, 7, 17, 3);
+        dc.fillCircle(x, y + 7, 5);
+        dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y + 7, 2);
+    }
+
+    // =========================================================
+    // TIME, DATE, HANDS
+    // =========================================================
+
+    // Weekday, day and month, localized by the system. Used by both paths:
+    // active in secondary color, AOD in the dim AOD hue with the shift.
+    function drawDateAndInfo(dc as Dc, dx as Number, dy as Number, color as Number, font as FontType) as Void {
+        var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
+        var line = Lang.format("$1$ $2$ $3$", [info.day_of_week, info.day, info.month]).toUpper();
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(_geo.cx + dx, _geo.dateY + dy, font, line,
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // Digital time honoring is24Hour (12 h: no leading zero). Both paths.
+    function drawDigitalTime(dc as Dc, clock as ClockTime, dx as Number, dy as Number, color as Number, font as FontType) as Void {
+        var hour = clock.hour;
+        var text;
+        if (System.getDeviceSettings().is24Hour) {
+            text = hour.format("%02d") + ":" + clock.min.format("%02d");
+        } else {
+            hour = hour % 12;
+            if (hour == 0) {
+                hour = 12;
+            }
+            text = hour.format("%d") + ":" + clock.min.format("%02d");
+        }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(_geo.cx + dx, _geo.timeY + dy, font, text,
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // Rotate hand outlines only when the minute (or mode/shift) changes;
+    // the hour hand includes the minutes (0.5 deg resolution).
+    function updateHands(clock as ClockTime, aod as Boolean, dx as Number, dy as Number) as Void {
+        if (clock.min == _lastHandMin && aod == _lastHandAod) {
+            return;
+        }
+        _lastHandMin = clock.min;
+        _lastHandAod = aod;
+        var g = _geo;
+        var px = g.cx + dx;
+        var py = g.cy + dy;
+        var ha = ((clock.hour % 12) * 60 + clock.min) * Math.PI / 360.0;
+        var ma = clock.min * Math.PI / 30.0;
+        var hs = Math.sin(ha).toFloat();
+        var hc = Math.cos(ha).toFloat();
+        var ms = Math.sin(ma).toFloat();
+        var mc = Math.cos(ma).toFloat();
+        g.rotate(g.HOUR_SHAPE, g.hourPts, hs, hc, px, py);
+        g.rotate(g.MIN_SHAPE, g.minPts, ms, mc, px, py);
+        if (!aod) {
+            g.rotate(g.HOUR_HALO, g.hourHalo, hs, hc, px, py);
+            g.rotate(g.MIN_HALO, g.minHalo, ms, mc, px, py);
+            g.rotate(g.MIN_TIP, g.minTip, ms, mc, px, py);
+        }
+    }
+
+    // Active: solid hands with a black halo so they stay readable over the
+    // digits; minute hand has an ember tip. AOD uses drawHandsOutline.
+    function drawHandsFilled(dc as Dc) as Void {
+        var g = _geo;
+        dc.setColor(C_BG, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(g.hourHalo);
+        dc.setColor(C_HAND, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(g.hourPts);
+        dc.setColor(C_BG, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(g.minHalo);
+        dc.setColor(C_HAND, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(g.minPts);
+        dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(g.minTip);
+    }
+
+    // AOD: 2 px outlines only (few lit pixels, no filled area).
+    function drawHandsOutline(dc as Dc, color as Number) as Void {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        outline(dc, _geo.hourPts);
+        outline(dc, _geo.minPts);
+    }
+
+    private function outline(dc as Dc, pts as Array<Point2D>) as Void {
+        var n = pts.size();
+        for (var i = 0; i < n; i++) {
+            var a = pts[i];
+            var b = pts[(i + 1) % n];
+            dc.drawLine(a[0], a[1], b[0], b[1]);
+        }
+    }
+
+    // Optional seconds hand (D4): active path only, never in AOD. Thin
+    // accent line with a short counterweight; one sin/cos per second.
+    function drawSecondsHand(dc as Dc, sec as Number) as Void {
+        var a = sec * Math.PI / 30.0;
+        var s = Math.sin(a);
+        var c = Math.cos(a);
+        var g = _geo;
+        dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        dc.drawLine((g.cx - 30 * s).toNumber(), (g.cy + 30 * c).toNumber(),
+                    (g.cx + 190 * s).toNumber(), (g.cy - 190 * c).toNumber());
+    }
+
+    // Fixed hub: active path only (F-A4: no static hub in AOD).
+    function drawHub(dc as Dc) as Void {
+        dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(_geo.cx, _geo.cy, 9);
+        dc.setColor(C_BG, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(_geo.cx, _geo.cy, 4);
+    }
+
+    // =========================================================
+    // AOD PATH (once per minute, F-A1..F-A7)
+    // =========================================================
+
+    // Black background (clear only), thin time font, date, outline hands,
+    // a small 12 o'clock dot and battery %. No dial, ticks, hub, icons or
+    // slots. Everything moves together by the burn-in shift when required.
+    function drawAod(dc as Dc, clock as ClockTime) as Void {
+        var dx = 0;
+        var dy = 0;
         var settings = System.getDeviceSettings();
-        var notifCount = settings.notificationCount;
-        var edgeX = cx + 30; // borde izquierdo del texto, pegado a la línea
-
-        if (notifCount != null && notifCount > 0) {
-            drawEnvelopeIcon(dc, edgeX + 30, cy / 4, 22, 16, notifCount);
+        if ((settings has :requiresBurnInProtection) && settings.requiresBurnInProtection) {
+            dx = _geo.shiftX(clock.min);
+            dy = _geo.shiftY(clock.min);
         }
+        var g = _geo;
 
-        var clockTime = System.getClockTime();
-        var hours = clockTime.hour.format("%02d");
-        var hourFont = Graphics.FONT_NUMBER_MEDIUM;
-        var lh = dc.getFontHeight(hourFont);
+        dc.setColor(C_AOD_DIM, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(g.cx + dx, g.cy - g.ringR + 8 + dy, 3);
 
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(
-            edgeX, cy - lh / 2,
-            hourFont,
-            hours,
-            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
-        );
+        drawDateAndInfo(dc, dx, dy, C_AOD, _fDate);
+        if (SHOW_DIGITAL) {
+            drawDigitalTime(dc, clock, dx, dy, C_AOD, _fTimeAod);
+        }
+        dc.setColor(C_AOD, Graphics.COLOR_TRANSPARENT);
+        var slot = g.slots[5];
+        dc.drawText((slot[0] as Number) + dx, (slot[1] as Number) + dy, _fSmall,
+            Metrics.battery(), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+
+        if (SHOW_ANALOG || !SHOW_DIGITAL) {
+            updateHands(clock, true, dx, dy);
+            drawHandsOutline(dc, C_AOD);
+        }
     }
 
-    function drawMinuteAndBattery(dc as Dc, cx as Number, cy as Number, height as Number) as Void {
-        var edgeX = cx + 30; // borde izquierdo del texto, pegado a la línea
+    // Debug builds only: log frame time and heap use once a minute and on
+    // mode change. Stripped from release builds.
+    (:debug)
+    private var _frames as Number = 0;
 
-        var clockTime = System.getClockTime();
-        var minutes = clockTime.min.format("%02d");
-        var minFont = Graphics.FONT_NUMBER_MEDIUM;
-        var lh = dc.getFontHeight(minFont);
-
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(
-            edgeX, cy + lh / 2,
-            minFont,
-            minutes,
-            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
-        );
-
-        var stats = System.getSystemStats();
-        var battery = stats.battery;
-        var label = battery.format("%d") + "%";
-        var rowY = (cy + (height - cy) * 0.68).toNumber();
-        var iconX = edgeX + 10;
-
-        drawLightningIcon(dc, iconX, rowY, 16);
-
-        dc.setColor(Graphics.COLOR_DK_GREEN, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(
-            iconX + 14, rowY,
-            Graphics.FONT_XTINY,
-            label,
-            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
-        );
+    (:debug)
+    function logFrame(t0 as Number) as Void {
+        var ms = System.getTimer() - t0;
+        if (_frames % 60 == 0 || _sleeping) {
+            var st = System.getSystemStats();
+            System.println(Lang.format("frame mode=$1$ ms=$2$ used=$3$ free=$4$ total=$5$",
+                [_sleeping ? "AOD" : "ACTIVE", ms, st.usedMemory, st.freeMemory, st.totalMemory]));
+        }
+        _frames++;
     }
 
-    function drawMetrics(dc as Dc, cx as Number, cy as Number, height as Number) as Void {
-        var info = ActivityMonitor.getInfo();
-        var steps = info.steps;
-        var floors = info.floorsClimbed;
-        var activeMinutes = info.activeMinutesWeek != null ? info.activeMinutesWeek.total : 0;
-
-        var quadHeight = height - cy;
-        var rowSpacing = (quadHeight * 0.20).toNumber();
-        var startY = (cy + quadHeight * 0.15).toNumber();
-        var font = Graphics.FONT_XTINY;
-        var edgeX = cx - 10; // borde derecho del texto, pegado a la línea
-        var iconX = edgeX - 44;
-
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-
-        // Fila 1: pasos (sin icono propio todavía, solo texto)
-        dc.drawText(
-            edgeX, startY,
-            font,
-            "PASOS " + steps.toString(),
-            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER
-        );
-
-        // Fila 2: pisos subidos, con icono de montaña
-        drawMountainIcon(dc, iconX, startY + rowSpacing, 14);
-        dc.drawText(
-            edgeX, startY + rowSpacing,
-            font,
-            floors.toString(),
-            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER
-        );
-
-        // Fila 3: minutos activos, con icono de cronómetro
-        drawStopwatchIcon(dc, iconX, startY + rowSpacing * 2, 14);
-        dc.drawText(
-            edgeX, startY + rowSpacing * 2,
-            font,
-            activeMinutes.toString(),
-            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER
-        );
+    (:release)
+    function logFrame(t0 as Number) as Void {
     }
 
     function onHide() as Void {
     }
 
+    // Leaving low power: back to the active path.
     function onExitSleep() as Void {
+        _sleeping = false;
+        _lastHandMin = -1;
+        WatchUi.requestUpdate();
     }
 
+    // Entering low power: switch to the AOD path.
     function onEnterSleep() as Void {
+        _sleeping = true;
+        _lastHandMin = -1;
+        WatchUi.requestUpdate();
     }
 
 }

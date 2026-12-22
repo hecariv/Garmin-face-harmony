@@ -1,10 +1,19 @@
 # ROADMAP.md
 
-Each milestone is one branch and one reviewable change. It must build, run in
-the simulator and pass its own **Done when** list before it merges. Milestones
-may run **in parallel when the dependency graph allows it** (see below); a
-milestone never starts before its prerequisites have merged. Nothing here is
-implemented yet.
+Development is accelerated for private use on the FR970. The eight milestones
+are grouped into three implementation PRs, merged in order (PR 1 → PR 2 →
+PR 3). Each PR group is one branch; its milestones may share that branch, with
+a commit per milestone where practical. Each milestone keeps its own **Done
+when** list, checked and reported in its PR. Physical-device testing is
+deferred to PR 3 final validation; PR 1 and PR 2 validate in the simulator.
+
+## PR groups
+
+| PR | Milestones | Scope | Status |
+|---|---|---|---|
+| PR 1 — Foundation, dial and AOD | M0, M1, M2 | Repo hygiene and baseline; original hybrid dial (analog hands, digital time, date, existing metrics in six slot positions, typography/icons, AMOLED background); dedicated AOD path; null-safe access to existing metrics | In progress |
+| PR 2 — Data and customization | M3, M4, M5 | Fields registry, themes and settings, Complications | Not started |
+| PR 3 — On-device configuration, localization and final validation | M6, M7 | On-device menu, localization, extended device testing (M2 device AOD check, 48 h AOD soak, battery) | Not started |
 
 Legend: **Scope** what changes · **Test** how to verify · **Done when**
 measurable acceptance. The general definition of done in `AGENTS.md` (zero
@@ -13,7 +22,7 @@ updated) applies to every milestone and is not repeated below.
 
 ---
 
-## M0 — Baseline and repository hygiene
+## M0 — Baseline and repository hygiene (PR 1)
 - Scope: add `.gitignore` for `bin/` and untrack it (`git rm -r --cached bin`)
   in its own commit (D8); confirm the current face builds and runs for
   `fr970`; record baseline heap peak, `onUpdate` time, and AOD lit % /
@@ -27,7 +36,7 @@ updated) applies to every milestone and is not repeated below.
   - Baseline numbers are in the record table, including the (expected) AOD
     failure, as the reference for M2.
 
-## M1 — Hybrid dial and visual design
+## M1 — Hybrid dial and visual design (PR 1)
 - Scope: original dial design (D1, D11): analog hour/minute hands plus digital
   time, each hideable by a code constant until M4 adds the setting; AMOLED
   friendly background replacing the gray gradient; `Geometry` built in
@@ -44,7 +53,7 @@ updated) applies to every milestone and is not repeated below.
   - Owner signs off the design (screenshots in the PR).
   - Text contrast ≥ 4.5:1 against its background (F-V2).
 
-## M2 — Rendering optimization and AOD
+## M2 — Rendering optimization and AOD (PR 1)
 - Depends on: M1.
 - Scope: dedicated AOD render path (`onEnterSleep`/`onExitSleep`,
   `getDisplayMode()`): black, thin outlines, time/date plus at most 2 fields;
@@ -52,7 +61,9 @@ updated) applies to every milestone and is not repeated below.
   hand with `setClip` (D4); profile active and AOD paths; decide Q2
   (pool-backed static buffer) from measurements; revise provisional targets (Q3).
 - Test: simulator low power and Screen Heat Map (24 h simulation); profiler in
-  active, AOD and seconds-on modes; **device**: 24 h AOD check with photos.
+  active, AOD and seconds-on modes.
+- Deferred to PR 3 final validation: **device** 24 h AOD check with photos
+  (part of M7's 48 h soak).
 - Done when:
   - Peak lit pixels < 10% and luminance < 10% (N-A1), recorded.
   - AOD draws no background fill and updates at most once per minute.
@@ -60,9 +71,8 @@ updated) applies to every milestone and is not repeated below.
   - N-P1, N-P2, N-P3 measured and either met or revised with the numbers in
     `REQUIREMENTS.md`.
 
-## M3 — Data field framework and correctness
-- Depends on: M0 for the framework; M1 for drawing into the slots.
-  The `Fields` registry and readers can be built in parallel with M1/M2.
+## M3 — Data field framework and correctness (PR 2)
+- Depends on: PR 1 (M0-M2).
 - Scope: `Fields` registry and null-safe readers; 6 slots rendered from a
   static default assignment; all F-D2 fields (steps, steps goal %, floors,
   active minutes, calories, HR, body battery, stress, battery %, weather,
@@ -78,7 +88,7 @@ updated) applies to every milestone and is not repeated below.
   - Text fits its slot for every field at its widest value.
   - Adding a field is one registry entry (shown in the PR diff).
 
-## M4 — Customization and themes
+## M4 — Customization and themes (PR 2)
 - Depends on: M1 (palette use in the renderer) and M3 (slot field ids).
 - Scope: `properties.xml`, `settings.xml`, `Config` (sole validation point);
   ≥ 6 original themes with AOD-dim variants; accent override; settings for
@@ -91,8 +101,8 @@ updated) applies to every milestone and is not repeated below.
   - Invalid or missing property values fall back to defaults with no exception.
   - Each theme passes the contrast check (F-V2) and the AOD limits (N-A1).
 
-## M5 — Advanced metrics and complications
-- Depends on: M3. Can run in parallel with M4.
+## M5 — Advanced metrics and complications (PR 2)
+- Depends on: M3.
 - Scope: F-D3 fields: SpO2, pressure/altitude, distance, phone/DND indicators
   via direct APIs; training status, recovery time, sleep score, VO2 max, race
   predictor, calendar event via Complications (D6); subscription lifecycle in
@@ -105,7 +115,7 @@ updated) applies to every milestone and is not repeated below.
   - Subscriptions match the assigned slots after every settings change.
   - Each new field passes the M3 null/fit matrix.
 
-## M6 — On-device configuration and interactions
+## M6 — On-device configuration and interactions (PR 3)
 - Depends on: M4 (settings model); hold-to-launch also needs M5.
 - Scope: `getSettingsView()` menu (`Menu2`) for theme, 6 slots and toggles,
   writing properties and calling `Config.load()` (F-C7); `onPress`
@@ -120,13 +130,13 @@ updated) applies to every milestone and is not repeated below.
     and never throws (`AppNotInstalledException` handled).
   - Q1 decision recorded in `ARCHITECTURE.md`.
 
-## M7 — Localization, polish and final device validation
+## M7 — Localization, polish and final device validation (PR 3)
 - Depends on: M2-M6. Translation can start once M4 settings strings are stable.
 - Scope: English, Spanish, German resources and manifest `languages` (D7);
   original name and launcher icon (D9); contrast and icon pass; sideload
   package; optional store or beta-app listing (D10); final memory/timing report.
 - Test: full matrix (themes × fields × units × languages × AOD); 48 h device
-  AOD soak; battery versus a stock face.
+  AOD soak (covers M2's deferred device check); battery versus a stock face.
 - Done when:
   - No user-visible literal strings remain; all three languages fit their slots.
   - All `REQUIREMENTS.md` §7 criteria met.
@@ -136,18 +146,12 @@ updated) applies to every milestone and is not repeated below.
 ## Dependency graph
 
 ```
-M0 ──► M1 ──► M2 ─────────────────────────┐
-  │     │                                 │
-  │     └──────► M4 ──► M6 ──► M7 ◄───────┤
-  │              ▲      ▲                 │
-  └──► M3 ───────┴──► M5┘ ────────────────┘
+PR 1 (M0 ──► M1 ──► M2) ──► PR 2 (M3 ──► M4, M5) ──► PR 3 (M6 ──► M7)
 ```
 
-Parallel tracks after M0:
-- Track A (visual): M1 → M2.
-- Track B (data): M3 registry and readers start with M0 done; slot drawing
-  waits for M1. M5 follows M3 and can run alongside M4.
-- M6 joins A and B; M7 closes.
+PR groups merge in order; no group starts before the previous one has merged.
+Inside a group, milestones follow their **Depends on** lines (M4 and M5 both
+need M3; hold-to-launch in M6 needs M5).
 
 ## Record keeping
 

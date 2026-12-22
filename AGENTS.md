@@ -24,8 +24,13 @@ original*: no copied layouts, assets, names, or branding.
 | Path | Purpose |
 |---|---|
 | `source/first-proyectoApp.mc` | `AppBase` subclass, returns the initial view |
-| `source/first-proyectoView.mc` | `WatchFace` subclass, all rendering today |
-| `resources/` | strings, drawables (launcher icon), `layouts/layout.xml` (unused) |
+| `source/first-proyectoView.mc` | `WatchFace` subclass: active and AOD render paths, icons |
+| `source/Geometry.mc` | static dial geometry built in `onLayout`, hand rotation, burn-in shift |
+| `source/Metrics.mc` | null-safe readers for the slot metrics (registry comes in M3) |
+| `source/GeometryTest.mc` | unit tests (`--unit-test`, `monkeydo ... -t`) |
+| `resources/` | strings, drawables (launcher icon) |
+| `docs/screenshots/` | simulator captures referenced by PRs |
+| `build.sh` | wrapper for the build command below (`KEY=... ./build.sh`) |
 | `manifest.xml`, `monkey.jungle` | product, permissions, languages, build config |
 | `bin/` | **build output**; ignored and untracked since M0 (D8) |
 
@@ -74,6 +79,9 @@ $SDK/monkeyc -d fr970 -f monkey.jungle -o bin/firstproyecto.prg -y $KEY -w
 # run in simulator
 $SDK/connectiq &
 $SDK/monkeydo bin/firstproyecto.prg fr970
+# unit tests
+$SDK/monkeyc -d fr970 -f monkey.jungle -o /tmp/test.prg -y $KEY -w --unit-test
+$SDK/monkeydo /tmp/test.prg fr970 -t
 ```
 
 - Treat compiler warnings as defects; build with `-w` and keep it clean.

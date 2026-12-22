@@ -11,7 +11,7 @@ deferred to PR 3 final validation; PR 1 and PR 2 validate in the simulator.
 
 | PR | Milestones | Scope | Status |
 |---|---|---|---|
-| PR 1 — Foundation, dial and AOD | M0, M1, M2 | Repo hygiene and baseline; original hybrid dial (analog hands, digital time, date, existing metrics in six slot positions, typography/icons, AMOLED background); dedicated AOD path; null-safe access to existing metrics | In progress |
+| PR 1 — Foundation, dial and AOD | M0, M1, M2 | Repo hygiene and baseline; original hybrid dial (analog hands, digital time, date, existing metrics in six slot positions, typography/icons, AMOLED background); dedicated AOD path; null-safe access to existing metrics | In review |
 | PR 2 — Data and customization | M3, M4, M5 | Fields registry, themes and settings, Complications | Not started |
 | PR 3 — On-device configuration, localization and final validation | M6, M7 | On-device menu, localization, extended device testing (M2 device AOD check, 48 h AOD soak, battery) | Not started |
 
@@ -35,6 +35,8 @@ updated) applies to every milestone and is not repeated below.
     them).
   - Baseline numbers are in the record table, including the (expected) AOD
     failure, as the reference for M2.
+- Result (2026-12-22): done. Baseline warnings (2): no languages in the
+  manifest; launcher icon 24x24 scaled to 65x65. Both removed in M1.
 
 ## M1 — Hybrid dial and visual design (PR 1)
 - Scope: original dial design (D1, D11): analog hour/minute hands plus digital
@@ -159,4 +161,11 @@ Provisional targets (P) are in `REQUIREMENTS.md` §5.
 
 | Milestone | Date | Peak heap | Peak pool | Active `onUpdate` ms | AOD `onUpdate` ms | AOD lit % / luminance % | Notes |
 |---|---|---|---|---|---|---|---|
-| M0 | | | | | | | baseline |
+| M0 | 2026-12-22 | 10.5 KB (8.4 KB steady) | n/m | n/m (no timing hook) | same as active (no AOD path) | lit: ~100% / luminance 71.06% | baseline; **AOD fails**: simulator shuts the screen off, burn-in detected |
+| M1+M2 | 2026-12-22 | 22.2 KB (19.9 KB steady) of 123.8 KB | no pool failures (4 vector fonts) | 22-109 (seconds on: 81-96) | median 12, max 30 (1,449 frames, 24 h sim) | lit 3.58% / luminance 1.45% peak (24 h sim) | no burn-in in 24 h sim; 0 resource allocations per `onUpdate` |
+
+Measurement notes: heap from *File > View Memory*; AOD luminance from the
+*Screen Heat Map* 24 h simulation; lit % counted from a 454x454 *Save Screen
+Capture* of the AOD frame (any non-black pixel inside the round screen,
+anti-aliasing included); frame times from the debug-only `logFrame` hook
+(`System.getTimer`), simulator timing only.
